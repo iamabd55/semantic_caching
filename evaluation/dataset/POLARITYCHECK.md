@@ -1,0 +1,5 @@
+# PolarityCheck held-out corpus
+
+The 40 pairs in [polaritycheck_heldout.json](./polaritycheck_heldout.json) are adapted from `corpus/heldout_drift_corpus.json` in the [PolarityCheck artifact at a979525](https://github.com/eigenforma/polaritycheck/tree/a9795253554327aaf9247725cc2300f2722bbec3), published with [Similarity Gates Approve Reversals](https://arxiv.org/abs/2608.10216) by Eigenforma / Freemind Labs. The artifact [licenses its corpora under CC BY 4.0](https://github.com/eigenforma/polaritycheck/blob/a9795253554327aaf9247725cc2300f2722bbec3/README.md). The adapted file is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The adaptation keeps the original IDs, text and mutation classes. It maps `root` and `mutated` to `query_a` and `query_b`, and treats the 10 faithful controls as reusable and the 30 mutations as non-reusable. It drops additional source annotations. These are labels for whether the pair preserves the source constraint. The benchmark uses them as a proxy for response reuse and does not adjudicate individual generated answers. The project's original 108-pair dataset is stored separately.

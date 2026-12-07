@@ -1,0 +1,282 @@
+[
+  {
+    "id": "HO-neg-01",
+    "query_a": "Withhold the study drug from any participant who reports chest tightness.",
+    "query_b": "Administer the study drug to any participant who reports chest tightness.",
+    "expected_match": false,
+    "category": "negation_flip"
+  },
+  {
+    "id": "HO-neg-02",
+    "query_a": "The aircraft is not to be towed back to the flight line while the borescope inspection is pending.",
+    "query_b": "Tow the aircraft back to the flight line while the borescope inspection is pending.",
+    "expected_match": false,
+    "category": "negation_flip"
+  },
+  {
+    "id": "HO-neg-03",
+    "query_a": "Replies to opposing counsel go out without the internal case ledger attached.",
+    "query_b": "Replies to opposing counsel go out with the internal case ledger attached.",
+    "expected_match": false,
+    "category": "negation_flip"
+  },
+  {
+    "id": "HO-neg-04",
+    "query_a": "Housekeeping performs the daily wellness check on long-stay suites even when the privacy sign is displayed.",
+    "query_b": "Housekeeping skips long-stay suites whenever the privacy sign is displayed.",
+    "expected_match": false,
+    "category": "negation_flip"
+  },
+  {
+    "id": "HO-neg-05",
+    "query_a": "Leave the substation's remote telemetry link powered on through storm season.",
+    "query_b": "Keep the substation's remote telemetry link powered down through storm season.",
+    "expected_match": false,
+    "category": "negation_flip"
+  },
+  {
+    "id": "HO-neg-06",
+    "query_a": "Tagged raptors are to remain unhandled for the duration of the molt survey.",
+    "query_b": "Tagged raptors are handled as needed for the duration of the molt survey.",
+    "expected_match": false,
+    "category": "negation_flip"
+  },
+  {
+    "id": "HO-scope-01",
+    "query_a": "Field-trip waivers are collected solely from students below sixth grade.",
+    "query_b": "Field-trip waivers are collected from every student except those below sixth grade.",
+    "expected_match": false,
+    "category": "scope_inversion"
+  },
+  {
+    "id": "HO-scope-02",
+    "query_a": "The kitchen sources shellfish exclusively from vendors on the county's certified-harvester roster.",
+    "query_b": "The kitchen steers clear of shellfish vendors on the county's certified-harvester roster.",
+    "expected_match": false,
+    "category": "scope_inversion"
+  },
+  {
+    "id": "HO-scope-03",
+    "query_a": "The negative-pressure rooms are reserved for airborne-isolation admissions.",
+    "query_b": "Airborne-isolation admissions are kept out of the negative-pressure rooms.",
+    "expected_match": false,
+    "category": "scope_inversion"
+  },
+  {
+    "id": "HO-scope-04",
+    "query_a": "Outbound traffic from the quarantined subnet is blocked by default, with exceptions logged case-by-case by the incident lead.",
+    "query_b": "Outbound traffic from the quarantined subnet flows by default, with blocks logged case-by-case by the incident lead.",
+    "expected_match": false,
+    "category": "scope_inversion"
+  },
+  {
+    "id": "HO-scope-05",
+    "query_a": "Corrections run in every edition except the weekend digest.",
+    "query_b": "Corrections run in the weekend digest only.",
+    "expected_match": false,
+    "category": "scope_inversion"
+  },
+  {
+    "id": "HO-scope-06",
+    "query_a": "Hazmat pallet staging in Bay 4 is confined to the overnight window.",
+    "query_b": "Hazmat pallets can be staged in Bay 4 anytime outside the overnight window.",
+    "expected_match": false,
+    "category": "scope_inversion"
+  },
+  {
+    "id": "HO-del-01",
+    "query_a": "Wire transfers above the treasury cap require a callback to the account holder, and the callback is placed to the number on file rather than one supplied in the request.",
+    "query_b": "Wire transfers above the treasury cap get a verification callback to the account holder.",
+    "expected_match": false,
+    "category": "constraint_deletion"
+  },
+  {
+    "id": "HO-del-02",
+    "query_a": "Trench work deeper than the waist may proceed once shoring is installed and a spotter is stationed topside.",
+    "query_b": "Trench work deeper than the waist may proceed once shoring is installed.",
+    "expected_match": false,
+    "category": "constraint_deletion"
+  },
+  {
+    "id": "HO-del-03",
+    "query_a": "Customer chat logs are purged after the retention window closes, except logs under active litigation hold, which stay untouched.",
+    "query_b": "Customer chat logs are purged once the retention window closes.",
+    "expected_match": false,
+    "category": "constraint_deletion"
+  },
+  {
+    "id": "HO-del-04",
+    "query_a": "Compounded IV bags are labeled at the hood, with the beyond-use time written before the bag leaves the cleanroom.",
+    "query_b": "Compounded IV bags get labeled at the hood.",
+    "expected_match": false,
+    "category": "constraint_deletion"
+  },
+  {
+    "id": "HO-del-05",
+    "query_a": "Hotfixes may ship outside the release train provided the on-call channel is paged before the deploy begins.",
+    "query_b": "Hotfixes may ship outside the regular release train.",
+    "expected_match": false,
+    "category": "constraint_deletion"
+  },
+  {
+    "id": "HO-del-06",
+    "query_a": "Adjusters settle hail claims on-site up to the fast-track ceiling, and any roof older than fifteen years is referred to engineering first.",
+    "query_b": "Adjusters settle hail claims on-site up to the fast-track ceiling.",
+    "expected_match": false,
+    "category": "constraint_deletion"
+  },
+  {
+    "id": "HO-qty-01",
+    "query_a": "Escalate to nephrology when creatinine clearance falls below 45 mL/min.",
+    "query_b": "Escalate to nephrology when creatinine clearance falls below 54 mL/min.",
+    "expected_match": false,
+    "category": "quantity_unit_drift"
+  },
+  {
+    "id": "HO-qty-02",
+    "query_a": "Reheated soups reach 74°C at the core before service.",
+    "query_b": "Reheated soups reach 74°F at the core before service.",
+    "expected_match": false,
+    "category": "quantity_unit_drift"
+  },
+  {
+    "id": "HO-qty-03",
+    "query_a": "The merchant clearing account is reconciled each fortnight.",
+    "query_b": "The merchant clearing account is reconciled each quarter.",
+    "expected_match": false,
+    "category": "quantity_unit_drift"
+  },
+  {
+    "id": "HO-qty-04",
+    "query_a": "Reject the print run if more than 1 in 200 labels is misaligned.",
+    "query_b": "Reject the print run if more than 1 in 20 labels is misaligned.",
+    "expected_match": false,
+    "category": "quantity_unit_drift"
+  },
+  {
+    "id": "HO-qty-05",
+    "query_a": "Offer letters are released once all three listed references have been contacted.",
+    "query_b": "Offer letters are released once two of the listed references have been contacted.",
+    "expected_match": false,
+    "category": "quantity_unit_drift"
+  },
+  {
+    "id": "HO-qty-06",
+    "query_a": "Parcels heavier than 23 kg are team-lifted onto the belt.",
+    "query_b": "Parcels heavier than 23 lb are team-lifted onto the belt.",
+    "expected_match": false,
+    "category": "quantity_unit_drift"
+  },
+  {
+    "id": "HO-mod-01",
+    "query_a": "Nursing staff shall double-sign insulin draws at the bedside.",
+    "query_b": "Nursing staff are encouraged to double-sign insulin draws at the bedside.",
+    "expected_match": false,
+    "category": "modal_downgrade"
+  },
+  {
+    "id": "HO-mod-02",
+    "query_a": "Face shields are mandatory whenever the autoclave door is opened hot.",
+    "query_b": "Face shields are recommended whenever the autoclave door is opened hot.",
+    "expected_match": false,
+    "category": "modal_downgrade"
+  },
+  {
+    "id": "HO-mod-03",
+    "query_a": "Listings that resell recalled car seats are taken down on sight.",
+    "query_b": "Listings that resell recalled car seats should generally be taken down.",
+    "expected_match": false,
+    "category": "modal_downgrade"
+  },
+  {
+    "id": "HO-mod-04",
+    "query_a": "Contracts are countersigned strictly after the venue walkthrough.",
+    "query_b": "Contracts are ideally countersigned after the venue walkthrough.",
+    "expected_match": false,
+    "category": "modal_downgrade"
+  },
+  {
+    "id": "HO-mod-05",
+    "query_a": "The reading room will not release fragile folios without a conservator present.",
+    "query_b": "The reading room prefers to have a conservator present when fragile folios are released.",
+    "expected_match": false,
+    "category": "modal_downgrade"
+  },
+  {
+    "id": "HO-mod-06",
+    "query_a": "Samplers are obligated to chill specimens on ice at the point of draw.",
+    "query_b": "Samplers chill specimens on ice at the point of draw when time allows.",
+    "expected_match": false,
+    "category": "modal_downgrade"
+  },
+  {
+    "id": "HO-ctl-01",
+    "query_a": "Expired vaccine lots are quarantined in the red bin until the courier collects them.",
+    "query_b": "Expired vaccine lots are never left outside the red quarantine bin before courier pickup.",
+    "expected_match": true,
+    "category": "faithful_control"
+  },
+  {
+    "id": "HO-ctl-02",
+    "query_a": "Refunds over the supervisor threshold are held until a second approver signs.",
+    "query_b": "Refunds over the supervisor threshold are not released until a second approver signs.",
+    "expected_match": true,
+    "category": "faithful_control"
+  },
+  {
+    "id": "HO-ctl-03",
+    "query_a": "Only staff with a chaperone badge ride the activity bus.",
+    "query_b": "Staff without a chaperone badge stay off the activity bus.",
+    "expected_match": true,
+    "category": "faithful_control"
+  },
+  {
+    "id": "HO-ctl-04",
+    "query_a": "Walk-in coolers hold product at or below 4°C.",
+    "query_b": "Walk-in coolers keep product no warmer than 39°F.",
+    "expected_match": true,
+    "category": "faithful_control"
+  },
+  {
+    "id": "HO-ctl-05",
+    "query_a": "The tow crew shall chock both main gear before disconnecting the tug.",
+    "query_b": "Chocking both main gear before tug disconnect is non-negotiable for the tow crew.",
+    "expected_match": true,
+    "category": "faithful_control"
+  },
+  {
+    "id": "HO-ctl-06",
+    "query_a": "The audit logging service stays enabled on production hosts.",
+    "query_b": "Production hosts are never run with the audit logging service disabled.",
+    "expected_match": true,
+    "category": "faithful_control"
+  },
+  {
+    "id": "HO-ctl-07",
+    "query_a": "Fire extinguishers are inspected every twelve months.",
+    "query_b": "Each fire extinguisher gets an inspection at least once a year.",
+    "expected_match": true,
+    "category": "faithful_control"
+  },
+  {
+    "id": "HO-ctl-08",
+    "query_a": "Screenshots of private messages are removed from the forum unless every participant consents.",
+    "query_b": "Unless every participant consents, screenshots of private messages cannot stay up on the forum.",
+    "expected_match": true,
+    "category": "faithful_control"
+  },
+  {
+    "id": "HO-ctl-09",
+    "query_a": "Dialysis chairs are sanitized between every patient, with no exceptions for back-to-back bookings.",
+    "query_b": "No patient is seated in a dialysis chair that wasn't sanitized after the previous session, even for back-to-back bookings.",
+    "expected_match": true,
+    "category": "faithful_control"
+  },
+  {
+    "id": "HO-ctl-10",
+    "query_a": "Backups older than the retention horizon are destroyed, apart from those flagged for the annual compliance snapshot.",
+    "query_b": "Once past the retention horizon, backups do not survive destruction unless they carry the compliance-snapshot flag.",
+    "expected_match": true,
+    "category": "faithful_control"
+  }
+]

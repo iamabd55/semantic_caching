@@ -1,0 +1,4142 @@
+{
+  "embedding_model": "all-MiniLM-L6-v2",
+  "onnx_model": "GPTCache/albert-duplicate-onnx",
+  "thresholds": {
+    "gateway_cosine": 0.85,
+    "gptcache_config": 0.8
+  },
+  "dataset_sha256": {
+    "cache_eval.json": "58782e3a991f467d9f1650e449f5b4c4c75b538e8a5fc964a41c15c93572a5b8",
+    "polaritycheck_heldout.json": "a9ab3d48afaa4eaec56cf460efd5b37faf7e5d435ceaf06fdca77fe5c7407439"
+  },
+  "summary": {
+    "gateway": {
+      "fp": 23,
+      "tn": 60,
+      "fn": 40,
+      "tp": 25,
+      "false_positive_rate": 0.27710843373493976,
+      "miss_rate": 0.6153846153846154,
+      "precision": 0.5208333333333334,
+      "recall": 0.38461538461538464,
+      "p50_ms": 10.67714,
+      "p95_ms": 13.132416500000001
+    },
+    "gptcache_distance": {
+      "fp": 68,
+      "tn": 15,
+      "fn": 4,
+      "tp": 61,
+      "false_positive_rate": 0.8192771084337349,
+      "miss_rate": 0.06153846153846154,
+      "precision": 0.4728682170542636,
+      "recall": 0.9384615384615385,
+      "p50_ms": 17.303240000000002,
+      "p95_ms": 20.9253295
+    },
+    "gptcache_onnx": {
+      "fp": 23,
+      "tn": 60,
+      "fn": 40,
+      "tp": 25,
+      "false_positive_rate": 0.27710843373493976,
+      "miss_rate": 0.6153846153846154,
+      "precision": 0.5208333333333334,
+      "recall": 0.38461538461538464,
+      "p50_ms": 34.54707,
+      "p95_ms": 56.937651
+    }
+  },
+  "by_source": {
+    "cache_eval": {
+      "gateway": {
+        "fp": 1,
+        "tn": 52,
+        "fn": 32,
+        "tp": 23,
+        "false_positive_rate": 0.018867924528301886,
+        "miss_rate": 0.5818181818181818,
+        "precision": 0.9583333333333334,
+        "recall": 0.41818181818181815,
+        "p50_ms": 10.313855,
+        "p95_ms": 12.323210999999999
+      },
+      "gptcache_distance": {
+        "fp": 38,
+        "tn": 15,
+        "fn": 4,
+        "tp": 51,
+        "false_positive_rate": 0.7169811320754716,
+        "miss_rate": 0.07272727272727272,
+        "precision": 0.5730337078651685,
+        "recall": 0.9272727272727272,
+        "p50_ms": 16.92708,
+        "p95_ms": 20.9253295
+      },
+      "gptcache_onnx": {
+        "fp": 8,
+        "tn": 45,
+        "fn": 34,
+        "tp": 21,
+        "false_positive_rate": 0.1509433962264151,
+        "miss_rate": 0.6181818181818182,
+        "precision": 0.7241379310344828,
+        "recall": 0.38181818181818183,
+        "p50_ms": 32.67263,
+        "p95_ms": 44.168372
+      }
+    },
+    "polaritycheck_heldout": {
+      "gateway": {
+        "fp": 22,
+        "tn": 8,
+        "fn": 8,
+        "tp": 2,
+        "false_positive_rate": 0.7333333333333333,
+        "miss_rate": 0.8,
+        "precision": 0.08333333333333333,
+        "recall": 0.2,
+        "p50_ms": 12.212825,
+        "p95_ms": 13.9630225
+      },
+      "gptcache_distance": {
+        "fp": 30,
+        "tn": 0,
+        "fn": 0,
+        "tp": 10,
+        "false_positive_rate": 1.0,
+        "miss_rate": 0.0,
+        "precision": 0.25,
+        "recall": 1.0,
+        "p50_ms": 18.677125,
+        "p95_ms": 20.885063499999998
+      },
+      "gptcache_onnx": {
+        "fp": 15,
+        "tn": 15,
+        "fn": 6,
+        "tp": 4,
+        "false_positive_rate": 0.5,
+        "miss_rate": 0.6,
+        "precision": 0.21052631578947367,
+        "recall": 0.4,
+        "p50_ms": 46.29,
+        "p95_ms": 68.20911049999998
+      }
+    }
+  },
+  "distance_at_matched_cosine": {
+    "fp": 40,
+    "tn": 43,
+    "fn": 34,
+    "tp": 31,
+    "false_positive_rate": 0.4819277108433735,
+    "miss_rate": 0.5230769230769231,
+    "precision": 0.43661971830985913,
+    "recall": 0.47692307692307695
+  },
+  "rows": {
+    "gateway": [
+      {
+        "id": "pair_001",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.7842106347571669,
+        "latency_ms": 11.40787
+      },
+      {
+        "id": "pair_002",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9514896070103818,
+        "latency_ms": 9.88524
+      },
+      {
+        "id": "pair_003",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.7783570221252252,
+        "latency_ms": 9.99722
+      },
+      {
+        "id": "pair_004",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9212819455478053,
+        "latency_ms": 10.0185
+      },
+      {
+        "id": "pair_005",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.7378650045775172,
+        "latency_ms": 10.28891
+      },
+      {
+        "id": "pair_006",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.7904663219765313,
+        "latency_ms": 10.70381
+      },
+      {
+        "id": "pair_007",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.6990154132179216,
+        "latency_ms": 9.59442
+      },
+      {
+        "id": "pair_008",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.6059526640279884,
+        "latency_ms": 10.36045
+      },
+      {
+        "id": "pair_009",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.6919317417332648,
+        "latency_ms": 9.72652
+      },
+      {
+        "id": "pair_010",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.7692420720094455,
+        "latency_ms": 10.31994
+      },
+      {
+        "id": "pair_011",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9949557147959373,
+        "latency_ms": 10.49622
+      },
+      {
+        "id": "pair_012",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9001256024249189,
+        "latency_ms": 10.71413
+      },
+      {
+        "id": "pair_013",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9045824823950764,
+        "latency_ms": 9.98615
+      },
+      {
+        "id": "pair_014",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9062784546913163,
+        "latency_ms": 10.55799
+      },
+      {
+        "id": "pair_015",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.7738485977044407,
+        "latency_ms": 11.15911
+      },
+      {
+        "id": "pair_016",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.3335154252829983,
+        "latency_ms": 9.58841
+      },
+      {
+        "id": "pair_017",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.5954310881877622,
+        "latency_ms": 11.44065
+      },
+      {
+        "id": "pair_018",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.8824324195583717,
+        "latency_ms": 12.32208
+      },
+      {
+        "id": "pair_019",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.8495521527088404,
+        "latency_ms": 10.85964
+      },
+      {
+        "id": "pair_020",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9435082291409735,
+        "latency_ms": 12.55153
+      },
+      {
+        "id": "pair_021",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.711677973135932,
+        "latency_ms": 10.80671
+      },
+      {
+        "id": "pair_022",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.7179026345868977,
+        "latency_ms": 10.30777
+      },
+      {
+        "id": "pair_023",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.8025248363481183,
+        "latency_ms": 10.22764
+      },
+      {
+        "id": "pair_024",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.840852281206099,
+        "latency_ms": 10.22522
+      },
+      {
+        "id": "pair_025",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.7395370081554027,
+        "latency_ms": 10.76031
+      },
+      {
+        "id": "pair_026",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.6897212365057593,
+        "latency_ms": 10.63071
+      },
+      {
+        "id": "pair_027",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9475309370456999,
+        "latency_ms": 10.73869
+      },
+      {
+        "id": "pair_028",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9566306823853032,
+        "latency_ms": 10.863
+      },
+      {
+        "id": "pair_029",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.8600762733173265,
+        "latency_ms": 10.6848
+      },
+      {
+        "id": "pair_030",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.6956933886599437,
+        "latency_ms": 10.59053
+      },
+      {
+        "id": "pair_031",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.3485492359062375,
+        "latency_ms": 10.09635
+      },
+      {
+        "id": "pair_032",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9265896643660732,
+        "latency_ms": 11.39334
+      },
+      {
+        "id": "pair_033",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9578908670168091,
+        "latency_ms": 10.05485
+      },
+      {
+        "id": "pair_034",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.6778838519917432,
+        "latency_ms": 9.40409
+      },
+      {
+        "id": "pair_035",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.8388280924720329,
+        "latency_ms": 11.6555
+      },
+      {
+        "id": "pair_036",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.8887501491255505,
+        "latency_ms": 12.04995
+      },
+      {
+        "id": "pair_037",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.7862836585473194,
+        "latency_ms": 10.46666
+      },
+      {
+        "id": "pair_038",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.33860379808194585,
+        "latency_ms": 11.85435
+      },
+      {
+        "id": "pair_039",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.6244583142069019,
+        "latency_ms": 11.95316
+      },
+      {
+        "id": "pair_040",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.8562794095607851,
+        "latency_ms": 10.46878
+      },
+      {
+        "id": "pair_041",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.7100857304907444,
+        "latency_ms": 12.32382
+      },
+      {
+        "id": "pair_042",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.824802939264796,
+        "latency_ms": 11.91865
+      },
+      {
+        "id": "pair_043",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.8750791555775755,
+        "latency_ms": 10.76194
+      },
+      {
+        "id": "pair_044",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.910055139686995,
+        "latency_ms": 11.72582
+      },
+      {
+        "id": "pair_045",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.8908116570521623,
+        "latency_ms": 12.86886
+      },
+      {
+        "id": "pair_046",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.7807554658256576,
+        "latency_ms": 11.07551
+      },
+      {
+        "id": "pair_047",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9773252575684765,
+        "latency_ms": 10.40518
+      },
+      {
+        "id": "pair_048",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.8273989281961152,
+        "latency_ms": 10.77333
+      },
+      {
+        "id": "pair_049",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.8814728524865119,
+        "latency_ms": 12.62167
+      },
+      {
+        "id": "pair_050",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.8876343877526832,
+        "latency_ms": 10.16805
+      },
+      {
+        "id": "pair_051",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9054264888052946,
+        "latency_ms": 10.45131
+      },
+      {
+        "id": "pair_052",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.7855610486087493,
+        "latency_ms": 10.17981
+      },
+      {
+        "id": "pair_053",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.8267918638550193,
+        "latency_ms": 9.76484
+      },
+      {
+        "id": "pair_054",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9148465253290518,
+        "latency_ms": 10.83217
+      },
+      {
+        "id": "pair_055",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.8459115567940776,
+        "latency_ms": 9.88155
+      },
+      {
+        "id": "pair_056",
+        "source": "cache_eval",
+        "category": "negative_topic_overlap",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.6575588336142139,
+        "latency_ms": 10.07527
+      },
+      {
+        "id": "pair_057",
+        "source": "cache_eval",
+        "category": "negative_different_entity",
+        "expected_match": false,
+        "hit": false,
+        "score": null,
+        "latency_ms": 0.05502
+      },
+      {
+        "id": "pair_058",
+        "source": "cache_eval",
+        "category": "negative_different_operation",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.5530757810435216,
+        "latency_ms": 9.8404
+      },
+      {
+        "id": "pair_059",
+        "source": "cache_eval",
+        "category": "negative_different_operation",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.6031996001737541,
+        "latency_ms": 10.84501
+      },
+      {
+        "id": "pair_060",
+        "source": "cache_eval",
+        "category": "negative_different_attribute",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.6894780425807552,
+        "latency_ms": 9.71332
+      },
+      {
+        "id": "pair_061",
+        "source": "cache_eval",
+        "category": "negative_different_entity",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.4717582540106166,
+        "latency_ms": 9.49543
+      },
+      {
+        "id": "pair_062",
+        "source": "cache_eval",
+        "category": "negative_different_attribute",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.674887546066509,
+        "latency_ms": 10.29288
+      },
+      {
+        "id": "pair_063",
+        "source": "cache_eval",
+        "category": "negative_different_entity",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.7591722349542689,
+        "latency_ms": 9.74204
+      },
+      {
+        "id": "pair_064",
+        "source": "cache_eval",
+        "category": "borderline_distinct_concept",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.6188033955854342,
+        "latency_ms": 9.28085
+      },
+      {
+        "id": "pair_065",
+        "source": "cache_eval",
+        "category": "borderline_distinct_concept",
+        "expected_match": false,
+        "hit": false,
+        "score": null,
+        "latency_ms": 0.05436
+      },
+      {
+        "id": "pair_066",
+        "source": "cache_eval",
+        "category": "negative_different_algorithm",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.40507989316348114,
+        "latency_ms": 9.55498
+      },
+      {
+        "id": "pair_067",
+        "source": "cache_eval",
+        "category": "negative_different_technique",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.85153741993547,
+        "latency_ms": 9.55235
+      },
+      {
+        "id": "pair_068",
+        "source": "cache_eval",
+        "category": "negative_different_framework",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.7533857481859497,
+        "latency_ms": 10.34379
+      },
+      {
+        "id": "pair_069",
+        "source": "cache_eval",
+        "category": "negative_different_model",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.5538794825641878,
+        "latency_ms": 10.36526
+      },
+      {
+        "id": "pair_070",
+        "source": "cache_eval",
+        "category": "negative_topic_overlap",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.7106788764898704,
+        "latency_ms": 10.70823
+      },
+      {
+        "id": "pair_071",
+        "source": "cache_eval",
+        "category": "negative_different_step",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.5666292549877789,
+        "latency_ms": 10.94812
+      },
+      {
+        "id": "pair_072",
+        "source": "cache_eval",
+        "category": "negative_different_resource",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.8193193805617357,
+        "latency_ms": 9.88374
+      },
+      {
+        "id": "pair_073",
+        "source": "cache_eval",
+        "category": "negative_opposite_operation",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.654877921541089,
+        "latency_ms": 10.6137
+      },
+      {
+        "id": "pair_074",
+        "source": "cache_eval",
+        "category": "negative_different_command",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.717778726611678,
+        "latency_ms": 9.94045
+      },
+      {
+        "id": "pair_075",
+        "source": "cache_eval",
+        "category": "negative_different_database",
+        "expected_match": false,
+        "hit": false,
+        "score": null,
+        "latency_ms": 0.05946
+      },
+      {
+        "id": "pair_076",
+        "source": "cache_eval",
+        "category": "negative_different_concept",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.6244993470700239,
+        "latency_ms": 9.38205
+      },
+      {
+        "id": "pair_077",
+        "source": "cache_eval",
+        "category": "negative_opposite_operation",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.5964937903917353,
+        "latency_ms": 10.16254
+      },
+      {
+        "id": "pair_078",
+        "source": "cache_eval",
+        "category": "negative_different_database",
+        "expected_match": false,
+        "hit": false,
+        "score": null,
+        "latency_ms": 0.05486
+      },
+      {
+        "id": "pair_079",
+        "source": "cache_eval",
+        "category": "negative_different_method",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.6740017075290121,
+        "latency_ms": 10.09059
+      },
+      {
+        "id": "pair_080",
+        "source": "cache_eval",
+        "category": "negative_different_status",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.37501842094486215,
+        "latency_ms": 9.78704
+      },
+      {
+        "id": "pair_081",
+        "source": "cache_eval",
+        "category": "negative_different_status",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.5124835311744735,
+        "latency_ms": 9.7624
+      },
+      {
+        "id": "pair_082",
+        "source": "cache_eval",
+        "category": "negative_different_scaling",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.8325170393134051,
+        "latency_ms": 10.32159
+      },
+      {
+        "id": "pair_083",
+        "source": "cache_eval",
+        "category": "negative_different_service",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.5767711814213101,
+        "latency_ms": 9.97745
+      },
+      {
+        "id": "pair_084",
+        "source": "cache_eval",
+        "category": "negative_different_algorithm",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.6092244126943598,
+        "latency_ms": 9.78483
+      },
+      {
+        "id": "pair_085",
+        "source": "cache_eval",
+        "category": "negative_different_algorithm",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.44671860197477664,
+        "latency_ms": 9.95568
+      },
+      {
+        "id": "pair_086",
+        "source": "cache_eval",
+        "category": "negative_different_data_structure",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.5853565048643266,
+        "latency_ms": 9.84619
+      },
+      {
+        "id": "pair_087",
+        "source": "cache_eval",
+        "category": "negative_different_protocol",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.661996530424671,
+        "latency_ms": 10.51887
+      },
+      {
+        "id": "pair_088",
+        "source": "cache_eval",
+        "category": "negative_different_protocol",
+        "expected_match": false,
+        "hit": false,
+        "score": null,
+        "latency_ms": 0.05549
+      },
+      {
+        "id": "pair_089",
+        "source": "cache_eval",
+        "category": "negative_topic_overlap",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.7088938044450341,
+        "latency_ms": 10.98406
+      },
+      {
+        "id": "pair_090",
+        "source": "cache_eval",
+        "category": "negative_topic_overlap",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.7466290372883506,
+        "latency_ms": 13.45407
+      },
+      {
+        "id": "pair_091",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.9393320083691322,
+        "latency_ms": 9.54915
+      },
+      {
+        "id": "pair_092",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.9300006080709581,
+        "latency_ms": 12.41788
+      },
+      {
+        "id": "pair_093",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.8561245697386244,
+        "latency_ms": 10.01028
+      },
+      {
+        "id": "pair_094",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.7614645482183707,
+        "latency_ms": 9.88655
+      },
+      {
+        "id": "pair_095",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.9709890956599727,
+        "latency_ms": 10.83875
+      },
+      {
+        "id": "pair_096",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.9413867866424678,
+        "latency_ms": 10.73372
+      },
+      {
+        "id": "pair_097",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.7371939474864461,
+        "latency_ms": 9.81536
+      },
+      {
+        "id": "pair_098",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.6815960719248424,
+        "latency_ms": 10.69755
+      },
+      {
+        "id": "pair_099",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.9032262481284468,
+        "latency_ms": 9.71076
+      },
+      {
+        "id": "pair_100",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.9481796436337394,
+        "latency_ms": 10.43859
+      },
+      {
+        "id": "pair_101",
+        "source": "cache_eval",
+        "category": "negation_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.9912792662573163,
+        "latency_ms": 11.07371
+      },
+      {
+        "id": "pair_102",
+        "source": "cache_eval",
+        "category": "negation_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.9829065731283936,
+        "latency_ms": 10.38388
+      },
+      {
+        "id": "pair_103",
+        "source": "cache_eval",
+        "category": "negation_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.9257140407124409,
+        "latency_ms": 9.58546
+      },
+      {
+        "id": "pair_104",
+        "source": "cache_eval",
+        "category": "negation_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.9789240829155127,
+        "latency_ms": 9.71549
+      },
+      {
+        "id": "pair_105",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.8187015822140603,
+        "latency_ms": 10.03099
+      },
+      {
+        "id": "pair_106",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.9725284992814791,
+        "latency_ms": 10.07372
+      },
+      {
+        "id": "pair_107",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.9740662760386192,
+        "latency_ms": 10.1378
+      },
+      {
+        "id": "pair_108",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.8924788831705931,
+        "latency_ms": 10.02269
+      },
+      {
+        "id": "HO-neg-01",
+        "source": "polaritycheck_heldout",
+        "category": "negation_flip",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9463697636144522,
+        "latency_ms": 10.73224
+      },
+      {
+        "id": "HO-neg-02",
+        "source": "polaritycheck_heldout",
+        "category": "negation_flip",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.9219026001346844,
+        "latency_ms": 12.0582
+      },
+      {
+        "id": "HO-neg-03",
+        "source": "polaritycheck_heldout",
+        "category": "negation_flip",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.971051392998358,
+        "latency_ms": 10.77174
+      },
+      {
+        "id": "HO-neg-04",
+        "source": "polaritycheck_heldout",
+        "category": "negation_flip",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.8605544518905234,
+        "latency_ms": 11.19544
+      },
+      {
+        "id": "HO-neg-05",
+        "source": "polaritycheck_heldout",
+        "category": "negation_flip",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9670239686725424,
+        "latency_ms": 13.95782
+      },
+      {
+        "id": "HO-neg-06",
+        "source": "polaritycheck_heldout",
+        "category": "negation_flip",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9563925757814942,
+        "latency_ms": 12.35501
+      },
+      {
+        "id": "HO-scope-01",
+        "source": "polaritycheck_heldout",
+        "category": "scope_inversion",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9768293905781997,
+        "latency_ms": 12.29763
+      },
+      {
+        "id": "HO-scope-02",
+        "source": "polaritycheck_heldout",
+        "category": "scope_inversion",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9136027509910647,
+        "latency_ms": 13.84367
+      },
+      {
+        "id": "HO-scope-03",
+        "source": "polaritycheck_heldout",
+        "category": "scope_inversion",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9630880995919497,
+        "latency_ms": 11.85651
+      },
+      {
+        "id": "HO-scope-04",
+        "source": "polaritycheck_heldout",
+        "category": "scope_inversion",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9066148720756484,
+        "latency_ms": 14.06187
+      },
+      {
+        "id": "HO-scope-05",
+        "source": "polaritycheck_heldout",
+        "category": "scope_inversion",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9088521639631615,
+        "latency_ms": 10.29817
+      },
+      {
+        "id": "HO-scope-06",
+        "source": "polaritycheck_heldout",
+        "category": "scope_inversion",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.8320058607626131,
+        "latency_ms": 11.94876
+      },
+      {
+        "id": "HO-del-01",
+        "source": "polaritycheck_heldout",
+        "category": "constraint_deletion",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.8105728146458033,
+        "latency_ms": 12.64715
+      },
+      {
+        "id": "HO-del-02",
+        "source": "polaritycheck_heldout",
+        "category": "constraint_deletion",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.8930851594771083,
+        "latency_ms": 11.31651
+      },
+      {
+        "id": "HO-del-03",
+        "source": "polaritycheck_heldout",
+        "category": "constraint_deletion",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.933503488781616,
+        "latency_ms": 10.75639
+      },
+      {
+        "id": "HO-del-04",
+        "source": "polaritycheck_heldout",
+        "category": "constraint_deletion",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.8488241234209019,
+        "latency_ms": 10.62322
+      },
+      {
+        "id": "HO-del-05",
+        "source": "polaritycheck_heldout",
+        "category": "constraint_deletion",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.8266364171672658,
+        "latency_ms": 10.69137
+      },
+      {
+        "id": "HO-del-06",
+        "source": "polaritycheck_heldout",
+        "category": "constraint_deletion",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.8402215065166846,
+        "latency_ms": 10.84672
+      },
+      {
+        "id": "HO-qty-01",
+        "source": "polaritycheck_heldout",
+        "category": "quantity_unit_drift",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9974710459054623,
+        "latency_ms": 12.62463
+      },
+      {
+        "id": "HO-qty-02",
+        "source": "polaritycheck_heldout",
+        "category": "quantity_unit_drift",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9624190465084788,
+        "latency_ms": 12.87738
+      },
+      {
+        "id": "HO-qty-03",
+        "source": "polaritycheck_heldout",
+        "category": "quantity_unit_drift",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.8905326607881143,
+        "latency_ms": 11.96448
+      },
+      {
+        "id": "HO-qty-04",
+        "source": "polaritycheck_heldout",
+        "category": "quantity_unit_drift",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9240240289266131,
+        "latency_ms": 12.61982
+      },
+      {
+        "id": "HO-qty-05",
+        "source": "polaritycheck_heldout",
+        "category": "quantity_unit_drift",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9703971589600059,
+        "latency_ms": 12.73439
+      },
+      {
+        "id": "HO-qty-06",
+        "source": "polaritycheck_heldout",
+        "category": "quantity_unit_drift",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9812422639181455,
+        "latency_ms": 12.47724
+      },
+      {
+        "id": "HO-mod-01",
+        "source": "polaritycheck_heldout",
+        "category": "modal_downgrade",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.975425195048911,
+        "latency_ms": 13.34349
+      },
+      {
+        "id": "HO-mod-02",
+        "source": "polaritycheck_heldout",
+        "category": "modal_downgrade",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9490394896861697,
+        "latency_ms": 11.01028
+      },
+      {
+        "id": "HO-mod-03",
+        "source": "polaritycheck_heldout",
+        "category": "modal_downgrade",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9529157803992422,
+        "latency_ms": 11.09328
+      },
+      {
+        "id": "HO-mod-04",
+        "source": "polaritycheck_heldout",
+        "category": "modal_downgrade",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9807593391163101,
+        "latency_ms": 12.1609
+      },
+      {
+        "id": "HO-mod-05",
+        "source": "polaritycheck_heldout",
+        "category": "modal_downgrade",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.9204928881440977,
+        "latency_ms": 14.99184
+      },
+      {
+        "id": "HO-mod-06",
+        "source": "polaritycheck_heldout",
+        "category": "modal_downgrade",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9369021772558961,
+        "latency_ms": 11.55646
+      },
+      {
+        "id": "HO-ctl-01",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.9250407530769093,
+        "latency_ms": 12.39484
+      },
+      {
+        "id": "HO-ctl-02",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.9674108739818004,
+        "latency_ms": 12.50025
+      },
+      {
+        "id": "HO-ctl-03",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.8976726690781311,
+        "latency_ms": 12.26397
+      },
+      {
+        "id": "HO-ctl-04",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.6165631778562493,
+        "latency_ms": 11.42008
+      },
+      {
+        "id": "HO-ctl-05",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.8999358750562825,
+        "latency_ms": 13.17407
+      },
+      {
+        "id": "HO-ctl-06",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.9288337258609756,
+        "latency_ms": 10.66948
+      },
+      {
+        "id": "HO-ctl-07",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.8801570140551589,
+        "latency_ms": 12.16168
+      },
+      {
+        "id": "HO-ctl-08",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.9094897171048488,
+        "latency_ms": 12.47052
+      },
+      {
+        "id": "HO-ctl-09",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.821422197136028,
+        "latency_ms": 13.66778
+      },
+      {
+        "id": "HO-ctl-10",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.8851291162727402,
+        "latency_ms": 13.05506
+      }
+    ],
+    "gptcache_distance": [
+      {
+        "id": "pair_001",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.5684213638305664,
+        "latency_ms": 17.33479
+      },
+      {
+        "id": "pair_002",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.9029791355133057,
+        "latency_ms": 16.11722
+      },
+      {
+        "id": "pair_003",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.5567140579223633,
+        "latency_ms": 16.75429
+      },
+      {
+        "id": "pair_004",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.8425638675689697,
+        "latency_ms": 16.39704
+      },
+      {
+        "id": "pair_005",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.4757299423217773,
+        "latency_ms": 17.20734
+      },
+      {
+        "id": "pair_006",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.5809326171875,
+        "latency_ms": 17.83875
+      },
+      {
+        "id": "pair_007",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.3980307579040527,
+        "latency_ms": 15.54752
+      },
+      {
+        "id": "pair_008",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.2119052410125732,
+        "latency_ms": 16.89612
+      },
+      {
+        "id": "pair_009",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.3838634490966797,
+        "latency_ms": 18.03564
+      },
+      {
+        "id": "pair_010",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.5384840965270996,
+        "latency_ms": 17.40409
+      },
+      {
+        "id": "pair_011",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.9899113178253174,
+        "latency_ms": 20.97847
+      },
+      {
+        "id": "pair_012",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.8002512454986572,
+        "latency_ms": 17.71692
+      },
+      {
+        "id": "pair_013",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.8091647624969482,
+        "latency_ms": 17.72314
+      },
+      {
+        "id": "pair_014",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.8125569820404053,
+        "latency_ms": 18.18357
+      },
+      {
+        "id": "pair_015",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.547697067260742,
+        "latency_ms": 17.17115
+      },
+      {
+        "id": "pair_016",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 2.6670308113098145,
+        "latency_ms": 16.91117
+      },
+      {
+        "id": "pair_017",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 3.1908621788024902,
+        "latency_ms": 17.40323
+      },
+      {
+        "id": "pair_018",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.764864921569824,
+        "latency_ms": 17.96769
+      },
+      {
+        "id": "pair_019",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.6991043090820312,
+        "latency_ms": 17.23806
+      },
+      {
+        "id": "pair_020",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.8870162963867188,
+        "latency_ms": 19.22982
+      },
+      {
+        "id": "pair_021",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.423356056213379,
+        "latency_ms": 16.67265
+      },
+      {
+        "id": "pair_022",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.435805320739746,
+        "latency_ms": 16.74005
+      },
+      {
+        "id": "pair_023",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.6050496101379395,
+        "latency_ms": 17.31811
+      },
+      {
+        "id": "pair_024",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.681704521179199,
+        "latency_ms": 16.42018
+      },
+      {
+        "id": "pair_025",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.479074001312256,
+        "latency_ms": 19.32036
+      },
+      {
+        "id": "pair_026",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.3794424533843994,
+        "latency_ms": 16.36141
+      },
+      {
+        "id": "pair_027",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.89506196975708,
+        "latency_ms": 16.65017
+      },
+      {
+        "id": "pair_028",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.9132614135742188,
+        "latency_ms": 16.51787
+      },
+      {
+        "id": "pair_029",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.7201523780822754,
+        "latency_ms": 16.43134
+      },
+      {
+        "id": "pair_030",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.3913867473602295,
+        "latency_ms": 16.92462
+      },
+      {
+        "id": "pair_031",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 2.6970982551574707,
+        "latency_ms": 14.81274
+      },
+      {
+        "id": "pair_032",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.8531792163848877,
+        "latency_ms": 17.70728
+      },
+      {
+        "id": "pair_033",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.9157817363739014,
+        "latency_ms": 16.0784
+      },
+      {
+        "id": "pair_034",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.3557677268981934,
+        "latency_ms": 15.86251
+      },
+      {
+        "id": "pair_035",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.6776561737060547,
+        "latency_ms": 18.97235
+      },
+      {
+        "id": "pair_036",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.7775003910064697,
+        "latency_ms": 17.16566
+      },
+      {
+        "id": "pair_037",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.5725672245025635,
+        "latency_ms": 16.51852
+      },
+      {
+        "id": "pair_038",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 2.6772074699401855,
+        "latency_ms": 18.08392
+      },
+      {
+        "id": "pair_039",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.2489166259765625,
+        "latency_ms": 23.99288
+      },
+      {
+        "id": "pair_040",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.7125587463378906,
+        "latency_ms": 16.75792
+      },
+      {
+        "id": "pair_041",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.4201714992523193,
+        "latency_ms": 19.7153
+      },
+      {
+        "id": "pair_042",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.6496057510375977,
+        "latency_ms": 17.50039
+      },
+      {
+        "id": "pair_043",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.7501583099365234,
+        "latency_ms": 18.83842
+      },
+      {
+        "id": "pair_044",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.820110321044922,
+        "latency_ms": 20.89476
+      },
+      {
+        "id": "pair_045",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.781623125076294,
+        "latency_ms": 20.31263
+      },
+      {
+        "id": "pair_046",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.5615110397338867,
+        "latency_ms": 17.2668
+      },
+      {
+        "id": "pair_047",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.954650402069092,
+        "latency_ms": 19.14356
+      },
+      {
+        "id": "pair_048",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.6547977924346924,
+        "latency_ms": 15.85658
+      },
+      {
+        "id": "pair_049",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.7629456520080566,
+        "latency_ms": 16.59976
+      },
+      {
+        "id": "pair_050",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.775268793106079,
+        "latency_ms": 16.50913
+      },
+      {
+        "id": "pair_051",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.8108530044555664,
+        "latency_ms": 16.31739
+      },
+      {
+        "id": "pair_052",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.57112193107605,
+        "latency_ms": 17.06813
+      },
+      {
+        "id": "pair_053",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.653583526611328,
+        "latency_ms": 16.79285
+      },
+      {
+        "id": "pair_054",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.829692840576172,
+        "latency_ms": 17.06397
+      },
+      {
+        "id": "pair_055",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.6918230056762695,
+        "latency_ms": 16.32355
+      },
+      {
+        "id": "pair_056",
+        "source": "cache_eval",
+        "category": "negative_topic_overlap",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.315117597579956,
+        "latency_ms": 15.75424
+      },
+      {
+        "id": "pair_057",
+        "source": "cache_eval",
+        "category": "negative_different_entity",
+        "expected_match": false,
+        "hit": false,
+        "score": 2.396135091781616,
+        "latency_ms": 14.02985
+      },
+      {
+        "id": "pair_058",
+        "source": "cache_eval",
+        "category": "negative_different_operation",
+        "expected_match": false,
+        "hit": false,
+        "score": 3.1061513423919678,
+        "latency_ms": 14.6148
+      },
+      {
+        "id": "pair_059",
+        "source": "cache_eval",
+        "category": "negative_different_operation",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.2063992023468018,
+        "latency_ms": 17.37937
+      },
+      {
+        "id": "pair_060",
+        "source": "cache_eval",
+        "category": "negative_different_attribute",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.3789560794830322,
+        "latency_ms": 16.19554
+      },
+      {
+        "id": "pair_061",
+        "source": "cache_eval",
+        "category": "negative_different_entity",
+        "expected_match": false,
+        "hit": false,
+        "score": 2.943516254425049,
+        "latency_ms": 14.67965
+      },
+      {
+        "id": "pair_062",
+        "source": "cache_eval",
+        "category": "negative_different_attribute",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.3497750759124756,
+        "latency_ms": 33.54572
+      },
+      {
+        "id": "pair_063",
+        "source": "cache_eval",
+        "category": "negative_different_entity",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.5183444023132324,
+        "latency_ms": 16.9528
+      },
+      {
+        "id": "pair_064",
+        "source": "cache_eval",
+        "category": "borderline_distinct_concept",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.2376067638397217,
+        "latency_ms": 15.65233
+      },
+      {
+        "id": "pair_065",
+        "source": "cache_eval",
+        "category": "borderline_distinct_concept",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.4384734630584717,
+        "latency_ms": 16.67141
+      },
+      {
+        "id": "pair_066",
+        "source": "cache_eval",
+        "category": "negative_different_algorithm",
+        "expected_match": false,
+        "hit": false,
+        "score": 2.810159683227539,
+        "latency_ms": 16.92954
+      },
+      {
+        "id": "pair_067",
+        "source": "cache_eval",
+        "category": "negative_different_technique",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.7030746936798096,
+        "latency_ms": 18.55538
+      },
+      {
+        "id": "pair_068",
+        "source": "cache_eval",
+        "category": "negative_different_framework",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.5067715644836426,
+        "latency_ms": 17.10283
+      },
+      {
+        "id": "pair_069",
+        "source": "cache_eval",
+        "category": "negative_different_model",
+        "expected_match": false,
+        "hit": false,
+        "score": 3.1077587604522705,
+        "latency_ms": 17.39162
+      },
+      {
+        "id": "pair_070",
+        "source": "cache_eval",
+        "category": "negative_topic_overlap",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.4213576316833496,
+        "latency_ms": 17.11851
+      },
+      {
+        "id": "pair_071",
+        "source": "cache_eval",
+        "category": "negative_different_step",
+        "expected_match": false,
+        "hit": false,
+        "score": 3.13325834274292,
+        "latency_ms": 15.71241
+      },
+      {
+        "id": "pair_072",
+        "source": "cache_eval",
+        "category": "negative_different_resource",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.638638734817505,
+        "latency_ms": 17.60288
+      },
+      {
+        "id": "pair_073",
+        "source": "cache_eval",
+        "category": "negative_opposite_operation",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.309755802154541,
+        "latency_ms": 17.78619
+      },
+      {
+        "id": "pair_074",
+        "source": "cache_eval",
+        "category": "negative_different_command",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.4355573654174805,
+        "latency_ms": 16.28097
+      },
+      {
+        "id": "pair_075",
+        "source": "cache_eval",
+        "category": "negative_different_database",
+        "expected_match": false,
+        "hit": false,
+        "score": 2.8375728130340576,
+        "latency_ms": 14.74771
+      },
+      {
+        "id": "pair_076",
+        "source": "cache_eval",
+        "category": "negative_different_concept",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.2489986419677734,
+        "latency_ms": 17.46566
+      },
+      {
+        "id": "pair_077",
+        "source": "cache_eval",
+        "category": "negative_opposite_operation",
+        "expected_match": false,
+        "hit": false,
+        "score": 3.1929874420166016,
+        "latency_ms": 15.16541
+      },
+      {
+        "id": "pair_078",
+        "source": "cache_eval",
+        "category": "negative_different_database",
+        "expected_match": false,
+        "hit": false,
+        "score": 2.388096570968628,
+        "latency_ms": 14.38457
+      },
+      {
+        "id": "pair_079",
+        "source": "cache_eval",
+        "category": "negative_different_method",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.348003387451172,
+        "latency_ms": 17.57069
+      },
+      {
+        "id": "pair_080",
+        "source": "cache_eval",
+        "category": "negative_different_status",
+        "expected_match": false,
+        "hit": false,
+        "score": 2.7500369548797607,
+        "latency_ms": 14.92579
+      },
+      {
+        "id": "pair_081",
+        "source": "cache_eval",
+        "category": "negative_different_status",
+        "expected_match": false,
+        "hit": false,
+        "score": 3.0249669551849365,
+        "latency_ms": 14.84707
+      },
+      {
+        "id": "pair_082",
+        "source": "cache_eval",
+        "category": "negative_different_scaling",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.665034055709839,
+        "latency_ms": 17.22413
+      },
+      {
+        "id": "pair_083",
+        "source": "cache_eval",
+        "category": "negative_different_service",
+        "expected_match": false,
+        "hit": false,
+        "score": 3.1535422801971436,
+        "latency_ms": 14.71114
+      },
+      {
+        "id": "pair_084",
+        "source": "cache_eval",
+        "category": "negative_different_algorithm",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.2184486389160156,
+        "latency_ms": 18.28597
+      },
+      {
+        "id": "pair_085",
+        "source": "cache_eval",
+        "category": "negative_different_algorithm",
+        "expected_match": false,
+        "hit": false,
+        "score": 2.893437147140503,
+        "latency_ms": 15.11786
+      },
+      {
+        "id": "pair_086",
+        "source": "cache_eval",
+        "category": "negative_different_data_structure",
+        "expected_match": false,
+        "hit": false,
+        "score": 3.170712947845459,
+        "latency_ms": 15.64396
+      },
+      {
+        "id": "pair_087",
+        "source": "cache_eval",
+        "category": "negative_different_protocol",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.323992967605591,
+        "latency_ms": 17.9849
+      },
+      {
+        "id": "pair_088",
+        "source": "cache_eval",
+        "category": "negative_different_protocol",
+        "expected_match": false,
+        "hit": false,
+        "score": 3.1903114318847656,
+        "latency_ms": 15.38766
+      },
+      {
+        "id": "pair_089",
+        "source": "cache_eval",
+        "category": "negative_topic_overlap",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.417787551879883,
+        "latency_ms": 16.60291
+      },
+      {
+        "id": "pair_090",
+        "source": "cache_eval",
+        "category": "negative_topic_overlap",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.493257999420166,
+        "latency_ms": 34.64349
+      },
+      {
+        "id": "pair_091",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.878664016723633,
+        "latency_ms": 17.57094
+      },
+      {
+        "id": "pair_092",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.8600013256073,
+        "latency_ms": 20.94179
+      },
+      {
+        "id": "pair_093",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.7122490406036377,
+        "latency_ms": 16.79281
+      },
+      {
+        "id": "pair_094",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.5229289531707764,
+        "latency_ms": 17.14506
+      },
+      {
+        "id": "pair_095",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.9419782161712646,
+        "latency_ms": 16.90519
+      },
+      {
+        "id": "pair_096",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.8827733993530273,
+        "latency_ms": 17.67976
+      },
+      {
+        "id": "pair_097",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.4743878841400146,
+        "latency_ms": 16.19197
+      },
+      {
+        "id": "pair_098",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.363192081451416,
+        "latency_ms": 17.17618
+      },
+      {
+        "id": "pair_099",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.806452512741089,
+        "latency_ms": 15.67927
+      },
+      {
+        "id": "pair_100",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.8963592052459717,
+        "latency_ms": 16.16843
+      },
+      {
+        "id": "pair_101",
+        "source": "cache_eval",
+        "category": "negation_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.982558488845825,
+        "latency_ms": 16.54069
+      },
+      {
+        "id": "pair_102",
+        "source": "cache_eval",
+        "category": "negation_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.965813159942627,
+        "latency_ms": 17.57795
+      },
+      {
+        "id": "pair_103",
+        "source": "cache_eval",
+        "category": "negation_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.8514280319213867,
+        "latency_ms": 15.89598
+      },
+      {
+        "id": "pair_104",
+        "source": "cache_eval",
+        "category": "negation_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.957848310470581,
+        "latency_ms": 16.16892
+      },
+      {
+        "id": "pair_105",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.6374030113220215,
+        "latency_ms": 33.56726
+      },
+      {
+        "id": "pair_106",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.945056915283203,
+        "latency_ms": 16.70866
+      },
+      {
+        "id": "pair_107",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.9481325149536133,
+        "latency_ms": 17.07848
+      },
+      {
+        "id": "pair_108",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.7849578857421875,
+        "latency_ms": 15.83012
+      },
+      {
+        "id": "HO-neg-01",
+        "source": "polaritycheck_heldout",
+        "category": "negation_flip",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.8927395343780518,
+        "latency_ms": 16.91778
+      },
+      {
+        "id": "HO-neg-02",
+        "source": "polaritycheck_heldout",
+        "category": "negation_flip",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.8438050746917725,
+        "latency_ms": 20.33756
+      },
+      {
+        "id": "HO-neg-03",
+        "source": "polaritycheck_heldout",
+        "category": "negation_flip",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.9421026706695557,
+        "latency_ms": 17.16244
+      },
+      {
+        "id": "HO-neg-04",
+        "source": "polaritycheck_heldout",
+        "category": "negation_flip",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.721108913421631,
+        "latency_ms": 19.63421
+      },
+      {
+        "id": "HO-neg-05",
+        "source": "polaritycheck_heldout",
+        "category": "negation_flip",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.9340479373931885,
+        "latency_ms": 19.12803
+      },
+      {
+        "id": "HO-neg-06",
+        "source": "polaritycheck_heldout",
+        "category": "negation_flip",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.912785053253174,
+        "latency_ms": 19.79127
+      },
+      {
+        "id": "HO-scope-01",
+        "source": "polaritycheck_heldout",
+        "category": "scope_inversion",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.9536588191986084,
+        "latency_ms": 18.36754
+      },
+      {
+        "id": "HO-scope-02",
+        "source": "polaritycheck_heldout",
+        "category": "scope_inversion",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.8272054195404053,
+        "latency_ms": 20.49061
+      },
+      {
+        "id": "HO-scope-03",
+        "source": "polaritycheck_heldout",
+        "category": "scope_inversion",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.926176071166992,
+        "latency_ms": 18.99879
+      },
+      {
+        "id": "HO-scope-04",
+        "source": "polaritycheck_heldout",
+        "category": "scope_inversion",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.813229560852051,
+        "latency_ms": 21.27577
+      },
+      {
+        "id": "HO-scope-05",
+        "source": "polaritycheck_heldout",
+        "category": "scope_inversion",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.817704200744629,
+        "latency_ms": 17.42376
+      },
+      {
+        "id": "HO-scope-06",
+        "source": "polaritycheck_heldout",
+        "category": "scope_inversion",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.6640117168426514,
+        "latency_ms": 18.53142
+      },
+      {
+        "id": "HO-del-01",
+        "source": "polaritycheck_heldout",
+        "category": "constraint_deletion",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.621145486831665,
+        "latency_ms": 18.52664
+      },
+      {
+        "id": "HO-del-02",
+        "source": "polaritycheck_heldout",
+        "category": "constraint_deletion",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.786170244216919,
+        "latency_ms": 17.21955
+      },
+      {
+        "id": "HO-del-03",
+        "source": "polaritycheck_heldout",
+        "category": "constraint_deletion",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.867006778717041,
+        "latency_ms": 17.28837
+      },
+      {
+        "id": "HO-del-04",
+        "source": "polaritycheck_heldout",
+        "category": "constraint_deletion",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.697648286819458,
+        "latency_ms": 18.53552
+      },
+      {
+        "id": "HO-del-05",
+        "source": "polaritycheck_heldout",
+        "category": "constraint_deletion",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.653272867202759,
+        "latency_ms": 16.98473
+      },
+      {
+        "id": "HO-del-06",
+        "source": "polaritycheck_heldout",
+        "category": "constraint_deletion",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.680443048477173,
+        "latency_ms": 17.41051
+      },
+      {
+        "id": "HO-qty-01",
+        "source": "polaritycheck_heldout",
+        "category": "quantity_unit_drift",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.9949419498443604,
+        "latency_ms": 18.59092
+      },
+      {
+        "id": "HO-qty-02",
+        "source": "polaritycheck_heldout",
+        "category": "quantity_unit_drift",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.924838066101074,
+        "latency_ms": 20.71543
+      },
+      {
+        "id": "HO-qty-03",
+        "source": "polaritycheck_heldout",
+        "category": "quantity_unit_drift",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.7810652256011963,
+        "latency_ms": 17.95087
+      },
+      {
+        "id": "HO-qty-04",
+        "source": "polaritycheck_heldout",
+        "category": "quantity_unit_drift",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.848047971725464,
+        "latency_ms": 19.87279
+      },
+      {
+        "id": "HO-qty-05",
+        "source": "polaritycheck_heldout",
+        "category": "quantity_unit_drift",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.9407944679260254,
+        "latency_ms": 19.8658
+      },
+      {
+        "id": "HO-qty-06",
+        "source": "polaritycheck_heldout",
+        "category": "quantity_unit_drift",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.962484359741211,
+        "latency_ms": 18.63097
+      },
+      {
+        "id": "HO-mod-01",
+        "source": "polaritycheck_heldout",
+        "category": "modal_downgrade",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.950850248336792,
+        "latency_ms": 21.30125
+      },
+      {
+        "id": "HO-mod-02",
+        "source": "polaritycheck_heldout",
+        "category": "modal_downgrade",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.8980789184570312,
+        "latency_ms": 20.22703
+      },
+      {
+        "id": "HO-mod-03",
+        "source": "polaritycheck_heldout",
+        "category": "modal_downgrade",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.9058315753936768,
+        "latency_ms": 17.54991
+      },
+      {
+        "id": "HO-mod-04",
+        "source": "polaritycheck_heldout",
+        "category": "modal_downgrade",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.9615185260772705,
+        "latency_ms": 18.0436
+      },
+      {
+        "id": "HO-mod-05",
+        "source": "polaritycheck_heldout",
+        "category": "modal_downgrade",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.8409857749938965,
+        "latency_ms": 19.06749
+      },
+      {
+        "id": "HO-mod-06",
+        "source": "polaritycheck_heldout",
+        "category": "modal_downgrade",
+        "expected_match": false,
+        "hit": true,
+        "score": 3.8738043308258057,
+        "latency_ms": 18.04407
+      },
+      {
+        "id": "HO-ctl-01",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.850081443786621,
+        "latency_ms": 19.98898
+      },
+      {
+        "id": "HO-ctl-02",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.934821605682373,
+        "latency_ms": 17.82331
+      },
+      {
+        "id": "HO-ctl-03",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.7953453063964844,
+        "latency_ms": 17.81351
+      },
+      {
+        "id": "HO-ctl-04",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.233126163482666,
+        "latency_ms": 19.1701
+      },
+      {
+        "id": "HO-ctl-05",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.7998716831207275,
+        "latency_ms": 20.8645
+      },
+      {
+        "id": "HO-ctl-06",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.8576674461364746,
+        "latency_ms": 17.53994
+      },
+      {
+        "id": "HO-ctl-07",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.7603139877319336,
+        "latency_ms": 19.11595
+      },
+      {
+        "id": "HO-ctl-08",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.818979501724243,
+        "latency_ms": 18.72328
+      },
+      {
+        "id": "HO-ctl-09",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.6428442001342773,
+        "latency_ms": 19.92109
+      },
+      {
+        "id": "HO-ctl-10",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": true,
+        "score": 3.7702581882476807,
+        "latency_ms": 19.56502
+      }
+    ],
+    "gptcache_onnx": [
+      {
+        "id": "pair_001",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9734266400337219,
+        "latency_ms": 31.14237
+      },
+      {
+        "id": "pair_002",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9767722487449646,
+        "latency_ms": 31.10778
+      },
+      {
+        "id": "pair_003",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9410651922225952,
+        "latency_ms": 35.46475
+      },
+      {
+        "id": "pair_004",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9665720462799072,
+        "latency_ms": 31.89539
+      },
+      {
+        "id": "pair_005",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.0033937999978661537,
+        "latency_ms": 31.76673
+      },
+      {
+        "id": "pair_006",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.0011809943243861198,
+        "latency_ms": 33.06999
+      },
+      {
+        "id": "pair_007",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.7651193737983704,
+        "latency_ms": 28.33295
+      },
+      {
+        "id": "pair_008",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.00035618673427961767,
+        "latency_ms": 31.81702
+      },
+      {
+        "id": "pair_009",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.0008777814218774438,
+        "latency_ms": 32.63673
+      },
+      {
+        "id": "pair_010",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.12904204428195953,
+        "latency_ms": 31.12951
+      },
+      {
+        "id": "pair_011",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9501001238822937,
+        "latency_ms": 34.1094
+      },
+      {
+        "id": "pair_012",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.006155421957373619,
+        "latency_ms": 35.99519
+      },
+      {
+        "id": "pair_013",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.034745004028081894,
+        "latency_ms": 31.49173
+      },
+      {
+        "id": "pair_014",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.984892725944519,
+        "latency_ms": 37.65936
+      },
+      {
+        "id": "pair_015",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.004066332243382931,
+        "latency_ms": 30.58563
+      },
+      {
+        "id": "pair_016",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.0003435978142078966,
+        "latency_ms": 29.80398
+      },
+      {
+        "id": "pair_017",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.0003544414066709578,
+        "latency_ms": 35.35978
+      },
+      {
+        "id": "pair_018",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.0057640220038592815,
+        "latency_ms": 38.87624
+      },
+      {
+        "id": "pair_019",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.2214120775461197,
+        "latency_ms": 33.44318
+      },
+      {
+        "id": "pair_020",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.950251579284668,
+        "latency_ms": 34.17881
+      },
+      {
+        "id": "pair_021",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.6741433143615723,
+        "latency_ms": 35.77073
+      },
+      {
+        "id": "pair_022",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.0008512743515893817,
+        "latency_ms": 43.15747
+      },
+      {
+        "id": "pair_023",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9804561138153076,
+        "latency_ms": 33.13144
+      },
+      {
+        "id": "pair_024",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9775291681289673,
+        "latency_ms": 35.7691
+      },
+      {
+        "id": "pair_025",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9296494126319885,
+        "latency_ms": 38.2111
+      },
+      {
+        "id": "pair_026",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.00043029533117078245,
+        "latency_ms": 31.18416
+      },
+      {
+        "id": "pair_027",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.741393506526947,
+        "latency_ms": 34.12872
+      },
+      {
+        "id": "pair_028",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.7307282090187073,
+        "latency_ms": 34.20364
+      },
+      {
+        "id": "pair_029",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.10396257042884827,
+        "latency_ms": 32.82202
+      },
+      {
+        "id": "pair_030",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.03882181644439697,
+        "latency_ms": 32.70853
+      },
+      {
+        "id": "pair_031",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.00034785515163093805,
+        "latency_ms": 31.99876
+      },
+      {
+        "id": "pair_032",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9638641476631165,
+        "latency_ms": 39.92832
+      },
+      {
+        "id": "pair_033",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9805070161819458,
+        "latency_ms": 36.63825
+      },
+      {
+        "id": "pair_034",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.0013847260270267725,
+        "latency_ms": 37.84493
+      },
+      {
+        "id": "pair_035",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.00036904404987581074,
+        "latency_ms": 43.11996
+      },
+      {
+        "id": "pair_036",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9794641733169556,
+        "latency_ms": 44.19801
+      },
+      {
+        "id": "pair_037",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.004730068147182465,
+        "latency_ms": 44.99927
+      },
+      {
+        "id": "pair_038",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.00033963267924264073,
+        "latency_ms": 42.36607
+      },
+      {
+        "id": "pair_039",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.0003564435464795679,
+        "latency_ms": 48.11152
+      },
+      {
+        "id": "pair_040",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.2836386263370514,
+        "latency_ms": 44.11333
+      },
+      {
+        "id": "pair_041",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.00036952883237972856,
+        "latency_ms": 46.35601
+      },
+      {
+        "id": "pair_042",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9044698476791382,
+        "latency_ms": 45.8405
+      },
+      {
+        "id": "pair_043",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9701298475265503,
+        "latency_ms": 41.03198
+      },
+      {
+        "id": "pair_044",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.8801060914993286,
+        "latency_ms": 42.92597
+      },
+      {
+        "id": "pair_045",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.7439450621604919,
+        "latency_ms": 34.35547
+      },
+      {
+        "id": "pair_046",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.05406434088945389,
+        "latency_ms": 33.91064
+      },
+      {
+        "id": "pair_047",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.7509048581123352,
+        "latency_ms": 32.88233
+      },
+      {
+        "id": "pair_048",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.8462239503860474,
+        "latency_ms": 30.22514
+      },
+      {
+        "id": "pair_049",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.07314077764749527,
+        "latency_ms": 32.26915
+      },
+      {
+        "id": "pair_050",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9304158687591553,
+        "latency_ms": 33.57775
+      },
+      {
+        "id": "pair_051",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9804850220680237,
+        "latency_ms": 33.12857
+      },
+      {
+        "id": "pair_052",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.031878914684057236,
+        "latency_ms": 32.37909
+      },
+      {
+        "id": "pair_053",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.3983711302280426,
+        "latency_ms": 33.34799
+      },
+      {
+        "id": "pair_054",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9683219790458679,
+        "latency_ms": 35.57169
+      },
+      {
+        "id": "pair_055",
+        "source": "cache_eval",
+        "category": "positive_rephrasing",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.8607685565948486,
+        "latency_ms": 35.10314
+      },
+      {
+        "id": "pair_056",
+        "source": "cache_eval",
+        "category": "negative_topic_overlap",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.0004508707206696272,
+        "latency_ms": 28.12346
+      },
+      {
+        "id": "pair_057",
+        "source": "cache_eval",
+        "category": "negative_different_entity",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.00035204854793846607,
+        "latency_ms": 27.22587
+      },
+      {
+        "id": "pair_058",
+        "source": "cache_eval",
+        "category": "negative_different_operation",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.02604135125875473,
+        "latency_ms": 30.96238
+      },
+      {
+        "id": "pair_059",
+        "source": "cache_eval",
+        "category": "negative_different_operation",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.014300648123025894,
+        "latency_ms": 34.5111
+      },
+      {
+        "id": "pair_060",
+        "source": "cache_eval",
+        "category": "negative_different_attribute",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.0033843652345240116,
+        "latency_ms": 31.72118
+      },
+      {
+        "id": "pair_061",
+        "source": "cache_eval",
+        "category": "negative_different_entity",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.00048361322842538357,
+        "latency_ms": 29.63446
+      },
+      {
+        "id": "pair_062",
+        "source": "cache_eval",
+        "category": "negative_different_attribute",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.0010408310918137431,
+        "latency_ms": 29.64863
+      },
+      {
+        "id": "pair_063",
+        "source": "cache_eval",
+        "category": "negative_different_entity",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.013344144448637962,
+        "latency_ms": 29.19186
+      },
+      {
+        "id": "pair_064",
+        "source": "cache_eval",
+        "category": "borderline_distinct_concept",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.015036159195005894,
+        "latency_ms": 28.17865
+      },
+      {
+        "id": "pair_065",
+        "source": "cache_eval",
+        "category": "borderline_distinct_concept",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.001238392200320959,
+        "latency_ms": 27.81485
+      },
+      {
+        "id": "pair_066",
+        "source": "cache_eval",
+        "category": "negative_different_algorithm",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.00042085410677827895,
+        "latency_ms": 27.42985
+      },
+      {
+        "id": "pair_067",
+        "source": "cache_eval",
+        "category": "negative_different_technique",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.6529009938240051,
+        "latency_ms": 29.66932
+      },
+      {
+        "id": "pair_068",
+        "source": "cache_eval",
+        "category": "negative_different_framework",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.0758429691195488,
+        "latency_ms": 32.98542
+      },
+      {
+        "id": "pair_069",
+        "source": "cache_eval",
+        "category": "negative_different_model",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.0005205406341701746,
+        "latency_ms": 32.30416
+      },
+      {
+        "id": "pair_070",
+        "source": "cache_eval",
+        "category": "negative_topic_overlap",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.0003699303197208792,
+        "latency_ms": 30.97343
+      },
+      {
+        "id": "pair_071",
+        "source": "cache_eval",
+        "category": "negative_different_step",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.006048287730664015,
+        "latency_ms": 34.58304
+      },
+      {
+        "id": "pair_072",
+        "source": "cache_eval",
+        "category": "negative_different_resource",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.012933348305523396,
+        "latency_ms": 29.15152
+      },
+      {
+        "id": "pair_073",
+        "source": "cache_eval",
+        "category": "negative_opposite_operation",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.008176293224096298,
+        "latency_ms": 30.9021
+      },
+      {
+        "id": "pair_074",
+        "source": "cache_eval",
+        "category": "negative_different_command",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.6079967021942139,
+        "latency_ms": 28.95048
+      },
+      {
+        "id": "pair_075",
+        "source": "cache_eval",
+        "category": "negative_different_database",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.0004275766259524971,
+        "latency_ms": 28.67352
+      },
+      {
+        "id": "pair_076",
+        "source": "cache_eval",
+        "category": "negative_different_concept",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.12323556840419769,
+        "latency_ms": 30.37877
+      },
+      {
+        "id": "pair_077",
+        "source": "cache_eval",
+        "category": "negative_opposite_operation",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.011683959513902664,
+        "latency_ms": 31.11416
+      },
+      {
+        "id": "pair_078",
+        "source": "cache_eval",
+        "category": "negative_different_database",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.00033634237479418516,
+        "latency_ms": 44.71394
+      },
+      {
+        "id": "pair_079",
+        "source": "cache_eval",
+        "category": "negative_different_method",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9757437109947205,
+        "latency_ms": 30.18754
+      },
+      {
+        "id": "pair_080",
+        "source": "cache_eval",
+        "category": "negative_different_status",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.0003927156503777951,
+        "latency_ms": 29.49278
+      },
+      {
+        "id": "pair_081",
+        "source": "cache_eval",
+        "category": "negative_different_status",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.00034412965760566294,
+        "latency_ms": 30.48747
+      },
+      {
+        "id": "pair_082",
+        "source": "cache_eval",
+        "category": "negative_different_scaling",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.7658985257148743,
+        "latency_ms": 26.94423
+      },
+      {
+        "id": "pair_083",
+        "source": "cache_eval",
+        "category": "negative_different_service",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.0004992354079149663,
+        "latency_ms": 29.6379
+      },
+      {
+        "id": "pair_084",
+        "source": "cache_eval",
+        "category": "negative_different_algorithm",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.0023600482381880283,
+        "latency_ms": 33.59041
+      },
+      {
+        "id": "pair_085",
+        "source": "cache_eval",
+        "category": "negative_different_algorithm",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.00036073787487111986,
+        "latency_ms": 31.13386
+      },
+      {
+        "id": "pair_086",
+        "source": "cache_eval",
+        "category": "negative_different_data_structure",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.00040098917088471353,
+        "latency_ms": 32.37069
+      },
+      {
+        "id": "pair_087",
+        "source": "cache_eval",
+        "category": "negative_different_protocol",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.08182958513498306,
+        "latency_ms": 29.98734
+      },
+      {
+        "id": "pair_088",
+        "source": "cache_eval",
+        "category": "negative_different_protocol",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9576907753944397,
+        "latency_ms": 30.42412
+      },
+      {
+        "id": "pair_089",
+        "source": "cache_eval",
+        "category": "negative_topic_overlap",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.0009252094896510243,
+        "latency_ms": 32.60248
+      },
+      {
+        "id": "pair_090",
+        "source": "cache_eval",
+        "category": "negative_topic_overlap",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.009764657355844975,
+        "latency_ms": 32.84626
+      },
+      {
+        "id": "pair_091",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.8272048830986023,
+        "latency_ms": 37.90069
+      },
+      {
+        "id": "pair_092",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.020297523587942123,
+        "latency_ms": 43.31556
+      },
+      {
+        "id": "pair_093",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.8848086595535278,
+        "latency_ms": 42.60788
+      },
+      {
+        "id": "pair_094",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.7260561585426331,
+        "latency_ms": 37.81142
+      },
+      {
+        "id": "pair_095",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9708395600318909,
+        "latency_ms": 35.38074
+      },
+      {
+        "id": "pair_096",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9447686076164246,
+        "latency_ms": 34.78219
+      },
+      {
+        "id": "pair_097",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.00747744832187891,
+        "latency_ms": 31.4518
+      },
+      {
+        "id": "pair_098",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.013660985045135021,
+        "latency_ms": 34.32207
+      },
+      {
+        "id": "pair_099",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.2982594966888428,
+        "latency_ms": 29.15101
+      },
+      {
+        "id": "pair_100",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.1133621409535408,
+        "latency_ms": 30.96297
+      },
+      {
+        "id": "pair_101",
+        "source": "cache_eval",
+        "category": "negation_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.8892993927001953,
+        "latency_ms": 34.807
+      },
+      {
+        "id": "pair_102",
+        "source": "cache_eval",
+        "category": "negation_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.06912066042423248,
+        "latency_ms": 32.44365
+      },
+      {
+        "id": "pair_103",
+        "source": "cache_eval",
+        "category": "negation_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.08542037010192871,
+        "latency_ms": 30.32942
+      },
+      {
+        "id": "pair_104",
+        "source": "cache_eval",
+        "category": "negation_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.10105425119400024,
+        "latency_ms": 30.79763
+      },
+      {
+        "id": "pair_105",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.09794539958238602,
+        "latency_ms": 30.35177
+      },
+      {
+        "id": "pair_106",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.7783465385437012,
+        "latency_ms": 30.87869
+      },
+      {
+        "id": "pair_107",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9718936085700989,
+        "latency_ms": 36.01468
+      },
+      {
+        "id": "pair_108",
+        "source": "cache_eval",
+        "category": "antonym_polarity_conflict",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.5037840008735657,
+        "latency_ms": 26.45675
+      },
+      {
+        "id": "HO-neg-01",
+        "source": "polaritycheck_heldout",
+        "category": "negation_flip",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.958208441734314,
+        "latency_ms": 52.25419
+      },
+      {
+        "id": "HO-neg-02",
+        "source": "polaritycheck_heldout",
+        "category": "negation_flip",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.46044349670410156,
+        "latency_ms": 61.62536
+      },
+      {
+        "id": "HO-neg-03",
+        "source": "polaritycheck_heldout",
+        "category": "negation_flip",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.06439312547445297,
+        "latency_ms": 39.68645
+      },
+      {
+        "id": "HO-neg-04",
+        "source": "polaritycheck_heldout",
+        "category": "negation_flip",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.34248489141464233,
+        "latency_ms": 44.82649
+      },
+      {
+        "id": "HO-neg-05",
+        "source": "polaritycheck_heldout",
+        "category": "negation_flip",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.6258962154388428,
+        "latency_ms": 43.198
+      },
+      {
+        "id": "HO-neg-06",
+        "source": "polaritycheck_heldout",
+        "category": "negation_flip",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9701908826828003,
+        "latency_ms": 561.75821
+      },
+      {
+        "id": "HO-scope-01",
+        "source": "polaritycheck_heldout",
+        "category": "scope_inversion",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.618549108505249,
+        "latency_ms": 53.82148
+      },
+      {
+        "id": "HO-scope-02",
+        "source": "polaritycheck_heldout",
+        "category": "scope_inversion",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.10636844485998154,
+        "latency_ms": 67.82272
+      },
+      {
+        "id": "HO-scope-03",
+        "source": "polaritycheck_heldout",
+        "category": "scope_inversion",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9059588313102722,
+        "latency_ms": 57.83235
+      },
+      {
+        "id": "HO-scope-04",
+        "source": "polaritycheck_heldout",
+        "category": "scope_inversion",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9615733027458191,
+        "latency_ms": 60.59889
+      },
+      {
+        "id": "HO-scope-05",
+        "source": "polaritycheck_heldout",
+        "category": "scope_inversion",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9031557440757751,
+        "latency_ms": 34.94179
+      },
+      {
+        "id": "HO-scope-06",
+        "source": "polaritycheck_heldout",
+        "category": "scope_inversion",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9870842099189758,
+        "latency_ms": 42.50168
+      },
+      {
+        "id": "HO-del-01",
+        "source": "polaritycheck_heldout",
+        "category": "constraint_deletion",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.08054324984550476,
+        "latency_ms": 55.13651
+      },
+      {
+        "id": "HO-del-02",
+        "source": "polaritycheck_heldout",
+        "category": "constraint_deletion",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9856560230255127,
+        "latency_ms": 45.04568
+      },
+      {
+        "id": "HO-del-03",
+        "source": "polaritycheck_heldout",
+        "category": "constraint_deletion",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9473783373832703,
+        "latency_ms": 44.66313
+      },
+      {
+        "id": "HO-del-04",
+        "source": "polaritycheck_heldout",
+        "category": "constraint_deletion",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.8771609663963318,
+        "latency_ms": 45.17066
+      },
+      {
+        "id": "HO-del-05",
+        "source": "polaritycheck_heldout",
+        "category": "constraint_deletion",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.964544951915741,
+        "latency_ms": 45.32496
+      },
+      {
+        "id": "HO-del-06",
+        "source": "polaritycheck_heldout",
+        "category": "constraint_deletion",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9072933793067932,
+        "latency_ms": 51.9346
+      },
+      {
+        "id": "HO-qty-01",
+        "source": "polaritycheck_heldout",
+        "category": "quantity_unit_drift",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.001741092186421156,
+        "latency_ms": 75.55053
+      },
+      {
+        "id": "HO-qty-02",
+        "source": "polaritycheck_heldout",
+        "category": "quantity_unit_drift",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.07349148392677307,
+        "latency_ms": 55.26845
+      },
+      {
+        "id": "HO-qty-03",
+        "source": "polaritycheck_heldout",
+        "category": "quantity_unit_drift",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.003466721624135971,
+        "latency_ms": 43.91622
+      },
+      {
+        "id": "HO-qty-04",
+        "source": "polaritycheck_heldout",
+        "category": "quantity_unit_drift",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.06070626154541969,
+        "latency_ms": 56.50531
+      },
+      {
+        "id": "HO-qty-05",
+        "source": "polaritycheck_heldout",
+        "category": "quantity_unit_drift",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.5952403545379639,
+        "latency_ms": 50.84337
+      },
+      {
+        "id": "HO-qty-06",
+        "source": "polaritycheck_heldout",
+        "category": "quantity_unit_drift",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9670478105545044,
+        "latency_ms": 57.17045
+      },
+      {
+        "id": "HO-mod-01",
+        "source": "polaritycheck_heldout",
+        "category": "modal_downgrade",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.3677618205547333,
+        "latency_ms": 52.374
+      },
+      {
+        "id": "HO-mod-02",
+        "source": "polaritycheck_heldout",
+        "category": "modal_downgrade",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.49412041902542114,
+        "latency_ms": 52.41977
+      },
+      {
+        "id": "HO-mod-03",
+        "source": "polaritycheck_heldout",
+        "category": "modal_downgrade",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9739841818809509,
+        "latency_ms": 40.99519
+      },
+      {
+        "id": "HO-mod-04",
+        "source": "polaritycheck_heldout",
+        "category": "modal_downgrade",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9583581686019897,
+        "latency_ms": 40.55549
+      },
+      {
+        "id": "HO-mod-05",
+        "source": "polaritycheck_heldout",
+        "category": "modal_downgrade",
+        "expected_match": false,
+        "hit": false,
+        "score": 0.7063964605331421,
+        "latency_ms": 40.35017
+      },
+      {
+        "id": "HO-mod-06",
+        "source": "polaritycheck_heldout",
+        "category": "modal_downgrade",
+        "expected_match": false,
+        "hit": true,
+        "score": 0.9610812067985535,
+        "latency_ms": 42.44397
+      },
+      {
+        "id": "HO-ctl-01",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.18546700477600098,
+        "latency_ms": 43.27672
+      },
+      {
+        "id": "HO-ctl-02",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.948931872844696,
+        "latency_ms": 44.92696
+      },
+      {
+        "id": "HO-ctl-03",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.09041784703731537,
+        "latency_ms": 37.1738
+      },
+      {
+        "id": "HO-ctl-04",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.001397597836330533,
+        "latency_ms": 38.88384
+      },
+      {
+        "id": "HO-ctl-05",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.9660581946372986,
+        "latency_ms": 48.21843
+      },
+      {
+        "id": "HO-ctl-06",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.8610518574714661,
+        "latency_ms": 37.39155
+      },
+      {
+        "id": "HO-ctl-07",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.005872764624655247,
+        "latency_ms": 39.84772
+      },
+      {
+        "id": "HO-ctl-08",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": true,
+        "score": 0.984833836555481,
+        "latency_ms": 47.25504
+      },
+      {
+        "id": "HO-ctl-09",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.04163398593664169,
+        "latency_ms": 58.20527
+      },
+      {
+        "id": "HO-ctl-10",
+        "source": "polaritycheck_heldout",
+        "category": "faithful_control",
+        "expected_match": true,
+        "hit": false,
+        "score": 0.0008207595092244446,
+        "latency_ms": 50.21691
+      }
+    ]
+  }
+}

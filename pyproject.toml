@@ -7,8 +7,14 @@ requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.141.1",
     "httpx>=0.28.1",
+    "mlflow>=3.16.0",
     "pydantic-settings>=2.15.0",
     "python-dotenv>=1.2.3",
+    "qdrant-client>=1.13.0",
+    "redis>=8.1.0",
+    "sentence-transformers>=6.0.1",
+    "streamlit>=1.63,<2",
+    "torch",
     "uvicorn[standard]>=0.52.4",
 ]
 
@@ -20,4 +26,12 @@ dev = [
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
