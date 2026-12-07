@@ -1,11 +1,15 @@
+from datetime import datetime
 from functools import lru_cache
 from typing import Any, Dict, List, Optional
 from qdrant_client import QdrantClient
 from qdrant_client.models import (
+    DatetimeRange,
     Distance,
     FieldCondition,
     Filter,
+    IsEmptyCondition,
     MatchValue,
+    PayloadField,
     PointStruct,
     VectorParams,
 )
@@ -74,6 +78,10 @@ class QdrantService:
         model: Optional[str] = None,
         model_version: Optional[str] = None,
         collection_name: Optional[str] = None,
+        *,
+        match_unversioned: bool = False,
+        provider: str | None = None,
+        unexpired_at: datetime | None = None,
     ) -> List[Dict[str, Any]]:
         """
         Search for nearest neighbor vectors using Cosine similarity.
@@ -100,13 +108,22 @@ class QdrantService:
                     match=MatchValue(value=model),
                 )
             )
-        if model_version:
+        if model_version is not None:
             must_conditions.append(
                 FieldCondition(
                     key="model_version",
                     match=MatchValue(value=model_version),
                 )
             )
+        elif match_unversioned:
+            must_conditions.append(IsEmptyCondition(is_empty=PayloadField(key="model_version")))
+        if provider is not None:
+            must_conditions.append(FieldCondition(key="metadata.provider", match=MatchValue(value=provider)))
+        if unexpired_at is not None:
+            must_conditions.append(Filter(should=[
+                IsEmptyCondition(is_empty=PayloadField(key="expires_at")),
+                FieldCondition(key="expires_at", range=DatetimeRange(gt=unexpired_at)),
+            ]))
 
         query_filter: Optional[Filter] = Filter(must=must_conditions) if must_conditions else None
 

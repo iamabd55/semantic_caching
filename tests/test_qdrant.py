@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta, timezone
 import uuid
 import pytest
 from app.db.qdrant import QdrantService, get_qdrant_service
@@ -105,3 +106,16 @@ def test_qdrant_in_memory_mode():
     results = mem_service.search_nearest(query_vector=vec, limit=1, collection_name="in_memory_test")
     assert len(results) == 1
     assert results[0]["score"] >= 0.99
+
+
+def test_expired_top_match_does_not_hide_a_live_neighbor():
+    qdrant = QdrantService(location=":memory:")
+    now = datetime.now(timezone.utc)
+    query = [1.0] + [0.0] * (qdrant.dimension - 1)
+    neighbor = [0.99, 0.1] + [0.0] * (qdrant.dimension - 2)
+    live_id = str(uuid.uuid4())
+    qdrant.upsert_entry(str(uuid.uuid4()), query, {"expires_at": (now - timedelta(seconds=10)).isoformat()})
+    qdrant.upsert_entry(live_id, neighbor, {"expires_at": (now + timedelta(seconds=10)).isoformat()})
+
+    results = qdrant.search_nearest(query, unexpired_at=now)
+    assert [result["id"] for result in results] == [live_id]

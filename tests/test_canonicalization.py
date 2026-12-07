@@ -120,14 +120,18 @@ def test_prd_phase3_checkpoint_original_vs_canonicalized():
         assert mock_provider.received_request.messages[0].content == raw_prompt
         assert mock_provider.received_request.messages[0].content != canonical_text
 
-        # Checkpoint 3: Cache entry contains normalized_request for semantic matching
+        # Checkpoint 3: The stored semantic payload contains the canonicalized text.
         req_obj = ChatCompletionRequest(**payload)
         req_hash = compute_request_hash(req_obj)
-        cached_entry = isolated_exact._store.get(req_hash)
-
-        assert cached_entry is not None
-        assert cached_entry.original_request_hash == req_hash
-        assert cached_entry.normalized_request == "explain machine learning"
+        matches = isolated_qdrant.search_nearest(
+            query_vector=get_embedding_service().embed(canonical_text),
+            tenant_id="default",
+            model=TEST_MODEL,
+        )
+        assert len(matches) == 1
+        cached_payload = matches[0]["payload"]
+        assert cached_payload["original_request_hash"] == req_hash
+        assert cached_payload["normalized_request"] == canonical_text
 
     finally:
         app.dependency_overrides.clear()

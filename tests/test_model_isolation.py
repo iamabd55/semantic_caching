@@ -281,6 +281,18 @@ async def test_model_version_isolation():
             assert resp_v2.headers["X-Cache"] == "MISS"
             assert "ver: 2024-08-06" in resp_v2.json()["choices"][0]["message"]["content"]
 
+            # Omitting the version can only reuse another unversioned response.
+            unversioned = {
+                "model": "openai/gpt-4o", "messages": [{"role": "user", "content": prompt}],
+            }
+            latest = await client.post("/v1/chat/completions", json=unversioned)
+            assert latest.headers["X-Cache"] == "MISS"
+            assert "ver: latest" in latest.json()["choices"][0]["message"]["content"]
+            unversioned["messages"][0]["content"] = prompt.upper()
+            latest_repeat = await client.post("/v1/chat/completions", json=unversioned)
+            assert latest_repeat.headers["X-Cache"] == "HIT-SEMANTIC"
+            assert latest_repeat.json()["id"] == latest.json()["id"]
+
             # Re-query Version 2024-05-13 -> MUST HIT
             resp_v1_repeat = await client.post(
                 "/v1/chat/completions",

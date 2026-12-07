@@ -43,6 +43,58 @@ def make_response(content: str) -> ChatCompletionResponse:
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("cached_prompt", "lookup_prompt"),
+    [
+        ("abdul hannan", "who is abdul hannan"),
+        ("who is abdul hannan", "abdul hannan"),
+    ],
+)
+async def test_short_prompts_only_reuse_exact_matches(test_cache, cached_prompt, lookup_prompt):
+    # Make the guard responsible for rejecting the candidate at any cosine score.
+    test_cache.threshold = -1.0
+    cached_request = make_request(cached_prompt)
+    await test_cache.store(cached_request, make_response("Cached answer"))
+
+    assert (await test_cache.lookup(cached_request)).hit_type == "EXACT"
+    assert not (await test_cache.lookup(make_request(lookup_prompt))).hit
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("cached_prompt", "lookup_prompt", "expected_hit"),
+    [
+        ("Set the offset to -0.5 volts.", "Set the offset to +0.5 volts.", False),
+        ("Keep records for 5 hours.", "Keep records for 5 days.", False),
+        ("Set the upload limit to 10 MB.", "Set the upload limit to 10 Mb.", False),
+        ("Do not archive this report.", "Never archive this report.", False),
+        ("We can’t export the entire report.", "We can't export the entire report.", True),
+        ("Set the timeout to 30 seconds.", "Configure a timeout of 30 s.", True),
+    ],
+)
+async def test_semantic_lookup_preserves_request_constraints(test_cache, cached_prompt, lookup_prompt, expected_hit):
+    test_cache.threshold = -1.0
+    await test_cache.store(make_request(cached_prompt), make_response("Cached answer"))
+
+    result = await test_cache.lookup(make_request(lookup_prompt))
+
+    assert result.similarity_score is not None
+    assert result.hit == expected_hit
+
+
+@pytest.mark.asyncio
+async def test_legacy_cache_entry_is_ineligible_for_semantic_reuse(test_cache):
+    test_cache.threshold = -1.0
+    original = make_request("Set the offset to -0.5 volts.")
+    entry_id = await test_cache.store(original, make_response("Cached answer"))
+    qdrant = test_cache.qdrant_service
+    qdrant.client.delete_payload(qdrant.default_collection, ["constraint_signature"], [entry_id])
+
+    assert (await test_cache.lookup(original)).hit_type == "EXACT"
+    assert not (await test_cache.lookup(make_request("Configure the offset to -0.5 volts."))).hit
+
+
+@pytest.mark.asyncio
 async def test_positive_pairs_true_semantic_hits(test_cache):
     """
     PRD Section 16 & AGENTS.md Section 11:
@@ -157,7 +209,7 @@ async def test_borderline_pairs_yields_miss(test_cache):
             f"Expected MISS for borderline pair '{borderline_prompt}'. "
             f"Got similarity score: {result.similarity_score}"
         )
-        assert result.similarity_score < 0.85
+        assert result.similarity_score is None or result.similarity_score < 0.85
 
 
 @pytest.mark.asyncio

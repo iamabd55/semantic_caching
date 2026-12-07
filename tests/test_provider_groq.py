@@ -247,5 +247,21 @@ async def test_prd_phase17_gateway_provider_routing():
             assert res_hit.headers["x-cache"] == "HIT-EXACT"
             assert res_hit.json()["choices"][0]["message"]["content"] == "Ultra fast response powered by Groq LPU."
 
+            # The same tenant/model/prompt routed to OpenRouter requires its own result.
+            openrouter_response = groq_response.model_copy(update={"id": "chatcmpl-openrouter-phase17"})
+            with patch.object(OpenRouterProvider, "complete", new_callable=AsyncMock) as mock_openrouter:
+                mock_openrouter.return_value = openrouter_response
+                different_provider = await client.post(
+                    "/v1/chat/completions",
+                    json={
+                        "model": "llama-3.1-8b-instant",
+                        "messages": [{"role": "user", "content": "Explain Groq LPUs"}],
+                    },
+                    headers={"X-Provider": "openrouter", "X-Tenant-ID": "tenant-groq-test"},
+                )
+            assert different_provider.status_code == 200
+            assert different_provider.headers["X-Cache"] == "MISS"
+            assert different_provider.json()["id"] == openrouter_response.id
+
     finally:
         app.dependency_overrides.clear()

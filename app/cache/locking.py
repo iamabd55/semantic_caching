@@ -65,14 +65,14 @@ class RedisLockManager(LockManager):
                 )
             yield
         except (RedisConnectionError, RedisTimeoutError) as exc:
-            logger.warning("Redis lock error for key '%s': %s", key, exc)
+            logger.warning("Redis lock error (%s)", type(exc).__name__)
             raise LockAcquisitionError(f"Redis connection error during lock: {exc}") from exc
         finally:
             if acquired:
                 try:
                     await redis_lock.release()
                 except Exception as exc:
-                    logger.debug("Failed releasing Redis lock '%s': %s", key, exc)
+                    logger.debug("Failed releasing Redis lock (%s)", type(exc).__name__)
 
     async def ping(self) -> bool:
         """Verify Redis connectivity."""
@@ -188,11 +188,11 @@ async def get_lock_manager() -> LockManager:
                 if await manager.ping():
                     _redis_lock_manager = manager
                     _redis_loop = current_loop
-                    logger.info("Connected to Redis single-flight lock manager at %s", settings.REDIS_URL)
+                    logger.info("Connected to Redis single-flight lock manager")
                 else:
-                    logger.warning("Redis at %s did not respond to PING; falling back to InMemoryLockManager", settings.REDIS_URL)
+                    logger.warning("Redis did not respond to PING; falling back to InMemoryLockManager")
             except Exception as exc:
-                logger.warning("Could not initialize Redis lock manager (%s); using in-memory fallback.", exc)
+                logger.warning("Could not initialize Redis lock manager (%s); using in-memory fallback.", type(exc).__name__)
 
         if _redis_lock_manager is not None:
             return _redis_lock_manager
