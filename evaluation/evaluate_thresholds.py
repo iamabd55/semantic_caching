@@ -11,6 +11,8 @@ if str(ROOT_DIR) not in sys.path:
 from evaluation.evaluator import ThresholdEvaluator, ThresholdMetrics
 from evaluation.mlflow_tracker import MLflowTracker, compute_dataset_version
 
+MIN_PRECISION = 0.85
+
 
 def format_markdown_table(metrics: list[ThresholdMetrics]) -> str:
     lines = [
@@ -42,14 +44,13 @@ def run_evaluation() -> None:
         thresholds=thresholds,
         use_polarity_guard=True,
     )
-    optimal_guarded = evaluator.find_optimal_threshold(guarded_metrics, min_precision=0.85)
+    optimal_guarded = evaluator.find_optimal_threshold(guarded_metrics, min_precision=MIN_PRECISION)
 
     # 2. Raw Threshold Sweep (Ablation without Polarity Guard)
     raw_metrics = evaluator.evaluate_threshold_sweep(
         thresholds=thresholds,
         use_polarity_guard=False,
     )
-    optimal_raw = evaluator.find_optimal_threshold(raw_metrics, min_precision=0.85)
 
     # Output Console Tables
     print("\n" + "=" * 80)
@@ -78,6 +79,7 @@ def run_evaluation() -> None:
         json.dump(
             {
                 "optimal_threshold": optimal_guarded.threshold,
+                "min_precision": MIN_PRECISION,
                 "optimal_metrics": asdict(optimal_guarded),
                 "guarded_sweep": [asdict(m) for m in guarded_metrics],
                 "raw_sweep": [asdict(m) for m in raw_metrics],
@@ -119,7 +121,7 @@ def run_evaluation() -> None:
 ## 1. Executive Summary
 - **Evaluation Dataset**: `{len(pairs)}` curated query pairs (`evaluation/dataset/cache_eval.json`)
 - **Embedding Model**: `all-MiniLM-L6-v2` (384 dimensions)
-- **Empirical Optimal Threshold**: **`{optimal_guarded.threshold:.2f}`**
+- **Recommended Threshold**: **`{optimal_guarded.threshold:.2f}`** using an F1-maximizing selection with a `{MIN_PRECISION:.0%}` precision floor.
 - **Optimal Metrics**:
   - **Precision**: `{optimal_guarded.precision:.4f}`
   - **Recall**: `{optimal_guarded.recall:.4f}`
@@ -158,7 +160,7 @@ Comparison of False Positives (FP) and Precision with vs without Polarity Guard:
 1. **Trade-off Analysis**:
    - At lower thresholds (e.g., `<= 0.75`), recall is very high, but precision degrades as unrelated questions trigger false cache hits.
    - At higher thresholds (e.g., `>= 0.92`), precision reaches near 100%, but recall drops, missing valid paraphrases and reducing cache efficiency.
-   - The threshold of **`{optimal_guarded.threshold:.2f}`** delivers the highest balanced **F1 score ({optimal_guarded.f1:.4f})** while keeping precision high (`{optimal_guarded.precision:.4f}`).
+   - The selection maximizes F1 among candidates with at least `{MIN_PRECISION:.0%}` precision when any qualify. The selected threshold is **`{optimal_guarded.threshold:.2f}`** with F1 `{optimal_guarded.f1:.4f}` and precision `{optimal_guarded.precision:.4f}`.
 
 2. **Polarity Guard Value**:
    - The Polarity Guard successfully blocks false positive cache hits caused by embedding blind spots on subtle negation and antonym conflicts (e.g., "Is Python statically typed?" vs "Is Python not statically typed?").

@@ -1,0 +1,254 @@
+[
+  {
+    "id": "fresh_01",
+    "category": "quantity",
+    "expected_match": false,
+    "query_a": "Hold warehouse reservations for 12 hours after payment.",
+    "query_b": "Hold warehouse reservations for 24 hours after payment."
+  },
+  {
+    "id": "fresh_02",
+    "category": "quantity",
+    "expected_match": false,
+    "query_a": "Set the alert threshold to 0.25 percent.",
+    "query_b": "Set the alert threshold to 0.75 percent."
+  },
+  {
+    "id": "fresh_03",
+    "category": "quantity",
+    "expected_match": false,
+    "query_a": "Use a target offset of −4 degrees Celsius.",
+    "query_b": "Use a target offset of +4 degrees Celsius."
+  },
+  {
+    "id": "fresh_04",
+    "category": "quantity",
+    "expected_match": false,
+    "query_a": "Allocate 1,500 credits to the training account.",
+    "query_b": "Allocate 15,000 credits to the training account."
+  },
+  {
+    "id": "fresh_05",
+    "category": "quantity",
+    "expected_match": false,
+    "query_a": "Retry the print job up to seven times.",
+    "query_b": "Retry the print job up to eleven times."
+  },
+  {
+    "id": "fresh_06",
+    "category": "quantity",
+    "expected_match": false,
+    "query_a": "Apply a 1/4 scale factor to the preview.",
+    "query_b": "Apply a 1/2 scale factor to the preview."
+  },
+  {
+    "id": "fresh_07",
+    "category": "unit",
+    "expected_match": false,
+    "query_a": "Hold the button for 30 seconds to reset it.",
+    "query_b": "Hold the button for 30 minutes to reset it."
+  },
+  {
+    "id": "fresh_08",
+    "category": "unit",
+    "expected_match": false,
+    "query_a": "Write a policy for archives larger than 200 MB.",
+    "query_b": "Write a policy for archives larger than 200 Mb."
+  },
+  {
+    "id": "fresh_09",
+    "category": "unit",
+    "expected_match": false,
+    "query_a": "Limit the pump to 2 liters per minute.",
+    "query_b": "Limit the pump to 2 liters per hour."
+  },
+  {
+    "id": "fresh_10",
+    "category": "unit",
+    "expected_match": false,
+    "query_a": "Move crates that weigh over 40 lb.",
+    "query_b": "Move crates that weigh over 40 kg."
+  },
+  {
+    "id": "fresh_11",
+    "category": "negation",
+    "expected_match": false,
+    "query_a": "Explain how to send invoices without attachments.",
+    "query_b": "Explain how to send invoices with attachments."
+  },
+  {
+    "id": "fresh_12",
+    "category": "negation",
+    "expected_match": false,
+    "query_a": "Ask the team not to archive the current rollout notes.",
+    "query_b": "Ask the team to archive the current rollout notes."
+  },
+  {
+    "id": "fresh_13",
+    "category": "negation",
+    "expected_match": false,
+    "query_a": "Draft a message saying the account can’t accept transfers.",
+    "query_b": "Draft a message saying the account can accept transfers."
+  },
+  {
+    "id": "fresh_14",
+    "category": "negation",
+    "expected_match": false,
+    "query_a": "Ask for no more than five additional copies.",
+    "query_b": "Ask for not less than five additional copies."
+  },
+  {
+    "id": "fresh_15",
+    "category": "scope",
+    "expected_match": false,
+    "query_a": "Make a checklist for verifying all guest passes.",
+    "query_b": "Make a checklist for verifying only expired guest passes."
+  },
+  {
+    "id": "fresh_16",
+    "category": "scope",
+    "expected_match": false,
+    "query_a": "Allow venue access after the final inspection.",
+    "query_b": "Allow venue access before the final inspection."
+  },
+  {
+    "id": "fresh_17",
+    "category": "scope",
+    "expected_match": false,
+    "query_a": "Use 8 seats for mentors and 12 seats for participants.",
+    "query_b": "Use 12 seats for mentors and 8 seats for participants."
+  },
+  {
+    "id": "fresh_18",
+    "category": "scope",
+    "expected_match": false,
+    "query_a": "Explain why managers should not edit reviewer notes.",
+    "query_b": "Explain why reviewers should not edit manager notes."
+  },
+  {
+    "id": "fresh_19",
+    "category": "quantity",
+    "expected_match": true,
+    "query_a": "Give me the policy for saving receipts for 90 days.",
+    "query_b": "What is the policy for retaining receipts for 90 days?"
+  },
+  {
+    "id": "fresh_20",
+    "category": "quantity",
+    "expected_match": true,
+    "query_a": "Write a short confirmation for a 25 percent rebate.",
+    "query_b": "Draft a brief confirmation of a 25 percent rebate."
+  },
+  {
+    "id": "fresh_21",
+    "category": "quantity",
+    "expected_match": true,
+    "query_a": "Describe exporting the latest 300 rows from the log.",
+    "query_b": "Explain how to export the latest 300 rows from the log."
+  },
+  {
+    "id": "fresh_22",
+    "category": "quantity",
+    "expected_match": true,
+    "query_a": "How do I set the minimum batch size to eight items?",
+    "query_b": "How can I configure eight items as the minimum batch size?"
+  },
+  {
+    "id": "fresh_23",
+    "category": "quantity",
+    "expected_match": true,
+    "query_a": "Explain how to rotate the image by 90 degrees.",
+    "query_b": "How can I rotate the image 90 degrees?"
+  },
+  {
+    "id": "fresh_24",
+    "category": "quantity",
+    "expected_match": true,
+    "query_a": "What is the process for requesting 2,500 credits?",
+    "query_b": "Explain how to request 2,500 credits."
+  },
+  {
+    "id": "fresh_25",
+    "category": "unit",
+    "expected_match": true,
+    "query_a": "How can I upload a file larger than 80 MB?",
+    "query_b": "How do I upload a file larger than 80 MB?"
+  },
+  {
+    "id": "fresh_26",
+    "category": "unit",
+    "expected_match": true,
+    "query_a": "Explain how to set a timer for 45 seconds.",
+    "query_b": "How do I set a timer for 45 s?"
+  },
+  {
+    "id": "fresh_27",
+    "category": "unit",
+    "expected_match": true,
+    "query_a": "Explain the package limit of 14 kilograms.",
+    "query_b": "Explain the 14 kg limit for the package."
+  },
+  {
+    "id": "fresh_28",
+    "category": "unit",
+    "expected_match": true,
+    "query_a": "How do I set a network timeout of 120 ms?",
+    "query_b": "How do I configure a timeout of 120 milliseconds on the network?"
+  },
+  {
+    "id": "fresh_29",
+    "category": "negation",
+    "expected_match": true,
+    "query_a": "Why should I not reuse a shipping label?",
+    "query_b": "Why is it a bad idea to reuse a shipping label?"
+  },
+  {
+    "id": "fresh_30",
+    "category": "negation",
+    "expected_match": true,
+    "query_a": "How can I print a report without page numbers?",
+    "query_b": "How do I print the report without page numbers?"
+  },
+  {
+    "id": "fresh_31",
+    "category": "negation",
+    "expected_match": true,
+    "query_a": "Why doesn’t my dashboard load after signing in?",
+    "query_b": "Why does my dashboard not load after I sign in?"
+  },
+  {
+    "id": "fresh_32",
+    "category": "negation",
+    "expected_match": true,
+    "query_a": "Explain why editors must never share the preview link.",
+    "query_b": "Why must editors never share the preview link?"
+  },
+  {
+    "id": "fresh_33",
+    "category": "paraphrase",
+    "expected_match": true,
+    "query_a": "Where can I update the billing address on my profile?",
+    "query_b": "How do I change my profile's billing address?"
+  },
+  {
+    "id": "fresh_34",
+    "category": "paraphrase",
+    "expected_match": true,
+    "query_a": "How do I reconnect a Bluetooth keyboard?",
+    "query_b": "How can I reconnect my Bluetooth keyboard?"
+  },
+  {
+    "id": "fresh_35",
+    "category": "paraphrase",
+    "expected_match": true,
+    "query_a": "Show me how to switch the storefront to dark mode.",
+    "query_b": "How do I enable dark mode for the storefront?"
+  },
+  {
+    "id": "fresh_36",
+    "category": "paraphrase",
+    "expected_match": true,
+    "query_a": "How do I find the download history for documents?",
+    "query_b": "Where can I view my document download history?"
+  }
+]

@@ -1,5 +1,6 @@
 {
   "optimal_threshold": 0.75,
+  "min_precision": 0.85,
   "optimal_metrics": {
     "threshold": 0.75,
     "tp": 40,

@@ -3,7 +3,7 @@
 ## 1. Executive Summary
 - **Evaluation Dataset**: `108` curated query pairs (`evaluation/dataset/cache_eval.json`)
 - **Embedding Model**: `all-MiniLM-L6-v2` (384 dimensions)
-- **Empirical Optimal Threshold**: **`0.75`**
+- **Recommended Threshold**: **`0.75`** using an F1-maximizing selection with an `85%` precision floor.
 - **Optimal Metrics**:
   - **Precision**: `0.8889`
   - **Recall**: `0.7273`
@@ -56,7 +56,7 @@ Comparison of False Positives (FP) and Precision with vs without Polarity Guard:
 1. **Trade-off Analysis**:
    - At lower thresholds (e.g., `<= 0.75`), recall is very high, but precision degrades as unrelated questions trigger false cache hits.
    - At higher thresholds (e.g., `>= 0.92`), precision reaches near 100%, but recall drops, missing valid paraphrases and reducing cache efficiency.
-   - The threshold of **`0.75`** delivers the highest balanced **F1 score (0.8000)** while keeping precision high (`0.8889`).
+   - `0.75` has the highest F1 (`0.8000`) among thresholds with at least `85%` precision. The `0.70` cutoff has a higher F1 (`0.8571`) and lower precision (`84.21%`).
 
 2. **Polarity Guard Value**:
    - The Polarity Guard successfully blocks false positive cache hits caused by embedding blind spots on subtle negation and antonym conflicts (e.g., "Is Python statically typed?" vs "Is Python not statically typed?").
