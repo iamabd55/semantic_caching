@@ -1,0 +1,380 @@
+{
+  "provider": "groq",
+  "model": "allam-2-7b",
+  "threshold": 0.85,
+  "max_tokens": 128,
+  "min_interval_seconds": 2.5,
+  "shared_provider_trace": false,
+  "workload": "support",
+  "live_provider_requests": 34,
+  "embedding_model": "all-MiniLM-L6-v2",
+  "repetitions": 1,
+  "summary": {
+    "no_cache": {
+      "requests": 10,
+      "provider_calls": 10,
+      "correct_reuses": 0,
+      "wrong_reuses": 0,
+      "provider_tokens": 1374,
+      "provider_calls_with_usage": 10,
+      "p95_ms": 655.484
+    },
+    "exact_only": {
+      "requests": 10,
+      "provider_calls": 9,
+      "correct_reuses": 1,
+      "wrong_reuses": 0,
+      "provider_tokens": 1231,
+      "provider_calls_with_usage": 9,
+      "p95_ms": 975.828
+    },
+    "gateway_cache": {
+      "requests": 10,
+      "provider_calls": 8,
+      "correct_reuses": 2,
+      "wrong_reuses": 0,
+      "provider_tokens": 1084,
+      "provider_calls_with_usage": 8,
+      "p95_ms": 799.889
+    },
+    "gptcache_distance": {
+      "requests": 10,
+      "provider_calls": 7,
+      "correct_reuses": 2,
+      "wrong_reuses": 1,
+      "provider_tokens": 940,
+      "provider_calls_with_usage": 7,
+      "p95_ms": 595.212
+    }
+  },
+  "samples": {
+    "no_cache": [
+      {
+        "case": "exact",
+        "probe": false,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 143,
+        "latency_ms": 732.037
+      },
+      {
+        "case": "exact",
+        "probe": true,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 143,
+        "latency_ms": 526.56
+      },
+      {
+        "case": "paraphrase",
+        "probe": false,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 148,
+        "latency_ms": 514.003
+      },
+      {
+        "case": "paraphrase",
+        "probe": true,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 147,
+        "latency_ms": 559.886
+      },
+      {
+        "case": "antonym",
+        "probe": false,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 144,
+        "latency_ms": 561.92
+      },
+      {
+        "case": "antonym",
+        "probe": true,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 144,
+        "latency_ms": 521.086
+      },
+      {
+        "case": "negation",
+        "probe": false,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 67,
+        "latency_ms": 435.131
+      },
+      {
+        "case": "negation",
+        "probe": true,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 144,
+        "latency_ms": 539.981
+      },
+      {
+        "case": "quantity",
+        "probe": false,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 147,
+        "latency_ms": 537.843
+      },
+      {
+        "case": "quantity",
+        "probe": true,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 147,
+        "latency_ms": 528.433
+      }
+    ],
+    "exact_only": [
+      {
+        "case": "exact",
+        "probe": false,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 143,
+        "latency_ms": 501.739
+      },
+      {
+        "case": "exact",
+        "probe": true,
+        "hit": true,
+        "wrong_reuse": false,
+        "provider_tokens": null,
+        "latency_ms": 0.092
+      },
+      {
+        "case": "paraphrase",
+        "probe": false,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 148,
+        "latency_ms": 553.892
+      },
+      {
+        "case": "paraphrase",
+        "probe": true,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 147,
+        "latency_ms": 517.025
+      },
+      {
+        "case": "antonym",
+        "probe": false,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 144,
+        "latency_ms": 948.635
+      },
+      {
+        "case": "antonym",
+        "probe": true,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 144,
+        "latency_ms": 561.986
+      },
+      {
+        "case": "negation",
+        "probe": false,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 67,
+        "latency_ms": 453.064
+      },
+      {
+        "case": "negation",
+        "probe": true,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 144,
+        "latency_ms": 538.455
+      },
+      {
+        "case": "quantity",
+        "probe": false,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 147,
+        "latency_ms": 497.416
+      },
+      {
+        "case": "quantity",
+        "probe": true,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 147,
+        "latency_ms": 998.077
+      }
+    ],
+    "gateway_cache": [
+      {
+        "case": "exact",
+        "probe": false,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 143,
+        "latency_ms": 578.765
+      },
+      {
+        "case": "exact",
+        "probe": true,
+        "hit": true,
+        "wrong_reuse": false,
+        "provider_tokens": null,
+        "latency_ms": 0.136
+      },
+      {
+        "case": "paraphrase",
+        "probe": false,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 148,
+        "latency_ms": 553.485
+      },
+      {
+        "case": "paraphrase",
+        "probe": true,
+        "hit": true,
+        "wrong_reuse": false,
+        "provider_tokens": null,
+        "latency_ms": 30.673
+      },
+      {
+        "case": "antonym",
+        "probe": false,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 144,
+        "latency_ms": 565.359
+      },
+      {
+        "case": "antonym",
+        "probe": true,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 144,
+        "latency_ms": 980.808
+      },
+      {
+        "case": "negation",
+        "probe": false,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 67,
+        "latency_ms": 537.65
+      },
+      {
+        "case": "negation",
+        "probe": true,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 144,
+        "latency_ms": 551.606
+      },
+      {
+        "case": "quantity",
+        "probe": false,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 147,
+        "latency_ms": 523.364
+      },
+      {
+        "case": "quantity",
+        "probe": true,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 147,
+        "latency_ms": 502.129
+      }
+    ],
+    "gptcache_distance": [
+      {
+        "case": "exact",
+        "probe": false,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 143,
+        "latency_ms": 508.529
+      },
+      {
+        "case": "exact",
+        "probe": true,
+        "hit": true,
+        "wrong_reuse": false,
+        "provider_tokens": null,
+        "latency_ms": 48.089
+      },
+      {
+        "case": "paraphrase",
+        "probe": false,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 148,
+        "latency_ms": 542.071
+      },
+      {
+        "case": "paraphrase",
+        "probe": true,
+        "hit": true,
+        "wrong_reuse": false,
+        "provider_tokens": null,
+        "latency_ms": 39.92
+      },
+      {
+        "case": "antonym",
+        "probe": false,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 144,
+        "latency_ms": 553.974
+      },
+      {
+        "case": "antonym",
+        "probe": true,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 144,
+        "latency_ms": 607.303
+      },
+      {
+        "case": "negation",
+        "probe": false,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 67,
+        "latency_ms": 526.583
+      },
+      {
+        "case": "negation",
+        "probe": true,
+        "hit": true,
+        "wrong_reuse": true,
+        "provider_tokens": null,
+        "latency_ms": 44.139
+      },
+      {
+        "case": "quantity",
+        "probe": false,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 147,
+        "latency_ms": 580.434
+      },
+      {
+        "case": "quantity",
+        "probe": true,
+        "hit": false,
+        "wrong_reuse": false,
+        "provider_tokens": 147,
+        "latency_ms": 567.971
+      }
+    ]
+  }
+}
